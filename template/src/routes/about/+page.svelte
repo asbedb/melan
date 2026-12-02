@@ -163,14 +163,18 @@
 				href="{DOCS_URL}/configuration.md"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="external-link">configuration guide</a
-			>, and fonts, colours and components in
+				class="external-link"
+			>
+				configuration guide
+			</a>, and fonts, colours and components in
 			<a
 				href="{DOCS_URL}/customising.md"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="external-link">customising the look</a
-			>. This page itself is an ordinary Svelte component at
+				class="external-link"
+			>
+				customising the look
+			</a>. This page itself is an ordinary Svelte component at
 			<code>src/routes/about/+page.svelte</code>: replace it with your own text, or copy the folder
 			to start another page.
 		</p>
