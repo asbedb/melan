@@ -18,8 +18,8 @@
 		"release": "pnpm --filter @asbedb/melan --filter create-melan build && changeset publish"
 	},
 	"devDependencies": {
-		"@changesets/cli": "^3.0.3",
-		"prettier": "^3.9.10"
+		"@changesets/cli": "^3.1.0",
+		"prettier": "^3.10.1"
 	},
 	"packageManager": "pnpm@12.16.1"
 }

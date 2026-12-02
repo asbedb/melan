@@ -43,9 +43,9 @@
 		<nav aria-label="Filter by tag" class="mt-8">
 			<ul class="flex flex-wrap gap-2">
 				<li>
-					<Badge variant={activeTag ? 'outline' : 'default'} href={resolvePath(blogConfig.path)}
-						>All</Badge
-					>
+					<Badge variant={activeTag ? 'outline' : 'default'} href={resolvePath(blogConfig.path)}>
+						All
+					</Badge>
 				</li>
 				{#each tags as tag (tag)}
 					<li>
