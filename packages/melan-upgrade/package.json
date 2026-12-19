@@ -1,6 +1,6 @@
 {
 	"name": "@asbedb/melan-upgrade",
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"description": "Upgrade a Melan blog to Melan 1.x (mdsvex 1.x): rewrites posts and config so the site renders the same.",
 	"license": "GPL-3.0-or-later",
 	"repository": {
