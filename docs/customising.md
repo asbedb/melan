@@ -180,7 +180,7 @@ Two loaders come in the layout, and either can be removed:
 
 ### The post layout
 
-Every post is wrapped in `src/lib/components/PostLayout.svelte`, set as `layout` in `vite.config.ts`. It looks the same as Melan's built-in layout, but it's yours: move the "On this page" contents, drop the cover image, or add a newsletter box under every post. It's built from these pieces, all imported from `@asbedb/melan`:
+Every post is wrapped in `src/lib/components/PostLayout.svelte`, set as the `layout` option to `melan()` in `vite.config.ts`. It looks the same as Melan's built-in layout, but it's yours: move the "On this page" contents, drop the cover image, or add a newsletter box under every post. It's built from these pieces, all imported from `@asbedb/melan`:
 
 | Piece             | What it shows                                            |
 | ----------------- | -------------------------------------------------------- |
@@ -190,7 +190,7 @@ Every post is wrapped in `src/lib/components/PostLayout.svelte`, set as `layout`
 | `TableOfContents` | The "On this page" contents                              |
 | `PostNav`         | The previous and next post links                         |
 
-The `copyButtons`, `codePenEmbeds`, `youtubeEmbeds`, `captionEmbeds` and `headingLinks` attachments on the post body add the code copy buttons, CodePen and YouTube embeds, image captions and smooth-scrolling heading links. Keep them if you rearrange things. To go back to Melan's layout, delete the `layout` line in `vite.config.ts`.
+The `copyButtons`, `codePenEmbeds`, `youtubeEmbeds`, `captionEmbeds` and `headingLinks` attachments on the post body add the code copy buttons, CodePen and YouTube embeds, image captions and smooth-scrolling heading links. Keep them if you rearrange things. To go back to Melan's layout, delete the `layout` line from `melan()` in `vite.config.ts`.
 
 ### Changing a Melan component
 

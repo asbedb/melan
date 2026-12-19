@@ -445,10 +445,10 @@ The other themes are `atom-one`, `solarized`, `night-owl`, `rose-pine`, `ayu` an
 
 ## Build options: `vite.config.ts`
 
-`vite.config.ts` loads `melan.config.ts` and hands it to Melan twice: `melan(config)` gives the components the config and finds your posts, and `melanPreprocess(config, …)` turns `.md` files into pages.
+`vite.config.ts` loads `melan.config.ts` and hands it to `melan()`. That gives the components the config, finds your posts, and turns `.md` files into pages with mdsvex.
 
 ```ts
-melanPreprocess(config, {
+melan(config, {
 	// The site's base path; see "Serving from a sub-path" in getting-started.md
 	base,
 	// The layout wrapped around every post. Delete this line to use Melan's built-in one.

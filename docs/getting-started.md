@@ -173,4 +173,4 @@ The components, Markdown pipeline and styles come from the `@asbedb/melan` packa
 pnpm update @asbedb/melan
 ```
 
-Your posts, pages, config and layouts are your own files, so an update never overwrites them. Check [the changelog](https://github.com/asbedb/melan/blob/main/packages/melan/CHANGELOG.md) before a major version (e.g. 1.x to 2.x): it lists anything you need to change, and `pnpm check` points at config options that have moved.
+Your posts, pages, config and layouts are your own files, so an update never overwrites them. Check [the changelog](https://github.com/asbedb/melan/blob/main/packages/melan/CHANGELOG.md) before a major version (e.g. 1.x to 2.x): it lists anything you need to change, and `pnpm check` points at config options that have moved. To go from 0.x to 1.0, see [Upgrading to 1.0](upgrading-to-1.md).
