@@ -7,6 +7,7 @@
 	import { page } from '$app/state';
 	import '@asbedb/melan/katex.css';
 	import {
+		blogConfig,
 		codePenEmbeds,
 		copyButtons,
 		getShareImage,
@@ -18,6 +19,7 @@
 		PostHead,
 		PostHeader,
 		PostNav,
+		ReadingProgress,
 		TableOfContents,
 		youtubeEmbeds,
 		captionEmbeds,
@@ -33,6 +35,8 @@
 	const headings = $derived(
 		meta.toc !== false && (meta.headings?.length ?? 0) > 1 ? meta.headings! : []
 	);
+	// The post body, which the reading progress bar measures.
+	let body = $state<HTMLElement>();
 </script>
 
 <PostHead
@@ -46,6 +50,10 @@
 	canonical={meta.canonical}
 	draft={meta.draft}
 />
+
+{#if blogConfig.progress && meta.progress !== false}
+	<ReadingProgress target={body} />
+{/if}
 
 <article class="melan-post mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
 	<PostHeader
@@ -82,6 +90,7 @@
 			{@attach youtubeEmbeds}
 			{@attach captionEmbeds}
 			{@attach imageSkeletons}
+			bind:this={body}
 			class="blog-prose lg:col-start-1 lg:row-start-1"
 		>
 			{@render children?.()}

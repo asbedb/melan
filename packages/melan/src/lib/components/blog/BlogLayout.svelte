@@ -16,6 +16,8 @@
 	import PostCover from './PostCover.svelte';
 	import PostNav from './PostNav.svelte';
 	import TableOfContents from './TableOfContents.svelte';
+	import ReadingProgress from './ReadingProgress.svelte';
+	import { blogConfig } from '../../config/runtime.ts';
 	let { children, ...meta }: PostFrontmatter & { children?: Snippet } = $props();
 	const tags = $derived(normalizeTags(meta.tags));
 	const summary = $derived(getSummary(meta));
@@ -24,6 +26,8 @@
 	const headings = $derived(
 		meta.toc !== false && (meta.headings?.length ?? 0) > 1 ? meta.headings! : []
 	);
+	// The post body, which the reading progress bar measures.
+	let body = $state<HTMLElement>();
 </script>
 
 <PostHead
@@ -37,6 +41,10 @@
 	canonical={meta.canonical}
 	draft={meta.draft}
 />
+
+{#if blogConfig.progress && meta.progress !== false}
+	<ReadingProgress target={body} />
+{/if}
 
 <article class="melan-post mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
 	<PostHeader
@@ -73,6 +81,7 @@
 			{@attach youtubeEmbeds}
 			{@attach captionEmbeds}
 			{@attach imageSkeletons}
+			bind:this={body}
 			class="blog-prose lg:col-start-1 lg:row-start-1"
 		>
 			{@render children?.()}

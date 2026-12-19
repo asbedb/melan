@@ -186,6 +186,7 @@ Things to know:
 | Post                             | `melan-post`, `melan-post-header`, `melan-post-title`, `melan-post-summary`, `melan-post-cover`, `melan-post-separator`, `melan-post-columns`, `melan-post-aside` |
 | "On this page" contents          | `melan-toc`, `melan-toc-title`, `melan-toc-list`, `melan-toc-link`, `melan-toc-toggle` (the fold-out version on phones)                                           |
 | Next and previous posts          | `melan-post-nav`, `melan-post-nav-link`, `melan-post-nav-label`, `melan-post-nav-title`                                                                           |
+| Reading progress bar             | `melan-reading-progress`, `melan-reading-progress-bar`                                                                                                            |
 | Images, code and embeds in posts | `melan-figure`, `melan-caption`, `melan-copy-button`, `melan-codepen`, `melan-youtube`                                                                            |
 | Loaders                          | `melan-page-loader`, `melan-page-loader-bar`, `melan-initial-loader`, `melan-initial-loader-icon`, `melan-initial-loader-bar`                                     |
 | Homepage hero (your own file)    | `melan-hero`, `melan-hero-title`, `melan-hero-summary`                                                                                                            |

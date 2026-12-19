@@ -217,6 +217,16 @@
 }
 */
 
+/* The reading progress bar thinner, in the primary colour, below a 4rem navbar.
+.melan-reading-progress {
+	top: 4rem;
+	height: 2px;
+}
+.melan-reading-progress-bar {
+	background: var(--primary);
+}
+*/
+
 /* ─── Inside posts ───────────────────────────────────────────────────────────────────────────
    Posts are styled on `.blog-prose` (see "Post text size and style" in docs/customising.md).
    What Markdown turns into has its own classes: .callout (with .callout-note, -tip,

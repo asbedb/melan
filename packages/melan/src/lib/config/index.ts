@@ -147,6 +147,12 @@ export interface BlogConfig {
 		/** Show tags as `#tag`. Pair with `variant: 'link'` for plain hashtags. */
 		hash: boolean;
 	};
+	/**
+	 * A bar along the top of the window, in the accent colour, that fills as the reader moves
+	 * through a post. Set to `false` to hide it on every post; `progress: false` in a post's
+	 * frontmatter hides it on that post.
+	 */
+	progress: boolean;
 }
 
 export type TagVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'link';
@@ -190,7 +196,8 @@ export const defaultBlogConfig: BlogConfig = {
 	tags: {
 		variant: 'secondary',
 		hash: false
-	}
+	},
+	progress: true
 };
 
 /** Fills in the defaults for anything left out of `config`. */
@@ -212,7 +219,8 @@ export function resolveConfig(config: MelanConfig): ResolvedConfig {
 			highlight: { ...defaultBlogConfig.highlight, ...blog.highlight },
 			codepen: { ...defaultBlogConfig.codepen, ...blog.codepen },
 			youtube: { ...defaultBlogConfig.youtube, ...blog.youtube },
-			tags: { ...defaultBlogConfig.tags, ...blog.tags }
+			tags: { ...defaultBlogConfig.tags, ...blog.tags },
+			progress: blog.progress ?? defaultBlogConfig.progress
 		}
 	};
 }

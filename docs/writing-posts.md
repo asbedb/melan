@@ -47,6 +47,7 @@ tags:
 | `canonical`   | The original URL, for posts first published somewhere else.                                                           |
 | `readingTime` | Minutes to read. Worked out from the word count unless you set it.                                                    |
 | `toc`         | `false` hides the "On this page" contents for this post.                                                              |
+| `progress`    | `false` hides the reading progress bar for this post.                                                                 |
 
 ## Headings and the "On this page" contents
 
