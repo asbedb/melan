@@ -73,8 +73,8 @@ describe('upgrade', () => {
 				'vite.config.ts': path.join(here, 'fixtures/vite.config.legacy.ts'),
 				'.prettierignore': path.join(here, 'fixtures/prettierignore.legacy'),
 				'src/lib/components/PostLayout.svelte': path.join(
-					template,
-					'src/lib/components/PostLayout.svelte'
+					here,
+					'fixtures/PostLayout.legacy.svelte'
 				),
 				'src/routes/Badge.svelte': path.resolve(here, '../../melan/test/fixtures/Badge.svelte')
 			};
@@ -102,6 +102,13 @@ describe('upgrade', () => {
 			expect(read('vite.config.ts')).toBe(templateFile('vite.config.ts'));
 			expect(read('.prettierignore')).toBe(templateFile('.prettierignore'));
 			expect(read('package.json')).toContain('"@asbedb/melan": "^1.0.0"');
+			// The layout gains the reading progress bar, though not the melan-* hook classes.
+			expect(read('src/lib/components/PostLayout.svelte')).toBe(
+				templateFile('src/lib/components/PostLayout.svelte').replace(
+					/ melan-[\w-]+|melan-[\w-]+ /g,
+					''
+				)
+			);
 			for (const file of filesIn(legacy)) {
 				const expected = fs.readFileSync(path.join(here, '__snapshots__', file), 'utf8');
 				expect(read(`src/routes/${file}`), file).toBe(expected.replace(/\r\n/g, '\n'));
@@ -142,6 +149,9 @@ describe('upgrade', () => {
 			const manual = report.files.filter((file) => file.manual).map((file) => file.file);
 			expect(manual).toEqual(['vite.config.ts', 'src/lib/Post.svelte']);
 			expect(text).toContain("melanPreprocess() isn't in a preprocess array.");
+			expect(text).toContain(
+				'`src/lib/Post.svelte`: reading progress bar not added: see Optional below.'
+			);
 
 			// Only the report was written.
 			for (const [file, content] of before) {

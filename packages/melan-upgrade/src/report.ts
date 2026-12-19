@@ -15,6 +15,8 @@ export interface FileChange {
 	/** What happened, or what to do by hand. */
 	summary: string;
 	manual?: boolean;
+	/** More on an optional change, listed apart from the summary. */
+	details?: string;
 }
 
 export interface Report {
@@ -93,6 +95,12 @@ export function formatReport(report: Report): string {
 			);
 		for (const file of manual) lines.push(`### ${file.file}`, '', file.summary, '');
 		for (const post of attention) lines.push(postSection(post));
+	}
+
+	const optional = report.files.filter((file) => file.details);
+	if (optional.length) {
+		lines.push('## Optional', '');
+		for (const file of optional) lines.push(`### ${file.file}`, '', file.details!, '');
 	}
 
 	if (identical.length) {

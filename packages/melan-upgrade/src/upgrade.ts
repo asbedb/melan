@@ -5,6 +5,7 @@ import path from 'node:path';
 import { check_template } from '@mdsvex/migrate';
 import { compare } from './compare.ts';
 import { migratePost } from './migrate-post.ts';
+import { addReadingProgress, PROGRESS_EDIT } from './post-layout.ts';
 import { renderAll, type Pipeline } from './render.ts';
 import { formatReport, isClean, type FileChange, type PostResult, type Report } from './report.ts';
 import { bumpMelan, ignorePosts, MELAN_RANGE, usesPrettier } from './site-files.ts';
@@ -78,16 +79,28 @@ export async function upgrade(site: Site, options: UpgradeOptions = {}): Promise
 		const layout = layoutOf(source);
 		const layoutFile = layout && path.resolve(site.root, layout);
 		if (layoutFile && fs.existsSync(layoutFile)) {
-			const notes = check_template(read(layoutFile));
-			files.push(
-				notes.length
-					? {
-							file: relative(site, layoutFile),
-							summary: notes.map((note) => `Line ${note.line}: ${note.message}`).join('\n'),
-							manual: true
-						}
-					: { file: relative(site, layoutFile), summary: 'works as it is.' }
-			);
+			const file = relative(site, layoutFile);
+			const layoutSource = read(layoutFile);
+			const notes = check_template(layoutSource);
+			if (notes.length) {
+				const summary = notes.map((note) => `Line ${note.line}: ${note.message}`).join('\n');
+				files.push({ file, summary, manual: true });
+			}
+			// The reading progress bar is new in 1.0 and optional, so a layout it can't go in
+			// still upgrades cleanly: the report says how to add it.
+			const progress = addReadingProgress(layoutSource);
+			if (progress.status === 'added') {
+				writes.set(layoutFile, progress.code);
+				files.push({ file, summary: 'reading progress bar added.' });
+			} else if (progress.status === 'skipped') {
+				files.push({
+					file,
+					summary: 'reading progress bar not added: see Optional below.',
+					details: `${progress.reason}\n\n${PROGRESS_EDIT}`
+				});
+			} else if (!notes.length) {
+				files.push({ file, summary: 'works as it is.' });
+			}
 		}
 	} else {
 		files.push({ file: 'vite.config.ts', summary: `Not found.\n\n${MANUAL_EDIT}`, manual: true });

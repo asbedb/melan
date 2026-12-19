@@ -77,6 +77,8 @@ The command only edits `vite.config.ts` when it looks like the one Melan's templ
 
 If you've written your own post layout, the report checks that too. A layout gets the post's frontmatter as props and the post as `children`, so it uses `$props()` and `{@render children()}`, not `export let` and `<slot />`.
 
+The upgrade also adds 1.0's reading progress bar to a layout copied from the template. If your layout is shaped differently, it's left alone and the report's **Optional** section shows the few lines to add yourself. The bar is optional either way: the upgrade counts as clean without it.
+
 ## Writing posts from now on
 
 The upgrade rewrites your existing posts once. New posts use the new syntax:
