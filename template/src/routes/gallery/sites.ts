@@ -24,6 +24,6 @@ export const sites: GallerySite[] = [
 	{
 		title: 'asbedb.dev',
 		url: 'https://asbedb.dev',
-		screenshot: 'img/gallery/asbedb-scrreenshot.png'
+		screenshot: 'img/gallery/asbedb-screenshot.png'
 	}
 ];
