@@ -27,6 +27,8 @@ export interface PostFrontmatter {
 	toc?: boolean;
 	/** Set to `false` to hide the reading progress bar. */
 	progress?: boolean;
+	/** Set to `false` so clicking an image doesn't enlarge it. */
+	zoom?: boolean;
 	/** The post's h2/h3 headings. Filled in from the Markdown — don't set by hand. */
 	headings?: PostHeading[];
 }

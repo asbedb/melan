@@ -323,7 +323,8 @@ blog: {
 		variant: 'secondary',
 		hash: false
 	},
-	progress: true
+	progress: true,
+	zoom: true
 }
 ```
 
@@ -340,6 +341,7 @@ blog: {
 | `tags.variant`    | `'secondary'`   | How tags look. See [Tag styles](#tag-styles).                                                                                                                                                                                     |
 | `tags.hash`       | `false`         | Show tags as `#tag`.                                                                                                                                                                                                              |
 | `progress`        | `true`          | A bar along the top of the window, in the [accent colour](#accent-the-accent-colour), that fills as readers move through a post. `false` hides it on every post; `progress: false` in a post's frontmatter hides it on that post. |
+| `zoom`            | `true`          | Clicking an image in a post [enlarges it](writing-posts.md#images). `false` turns this off on every post; `zoom: false` in a post's frontmatter turns it off on that post.                                                        |
 
 ### Tag styles
 

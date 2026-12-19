@@ -21,7 +21,7 @@ Melan 1.0 moves to mdsvex 1.x. Run `npx @asbedb/melan-upgrade` in your site to u
 
 - A reading progress bar along the top of each post, in the accent colour, fills from left to right as the reader moves through the post. Turn it off with `blog: { progress: false }` in `melan.config.ts`, or with `progress: false` in one post's frontmatter. It is the `ReadingProgress` component, for custom post layouts.
 
-- Clicking an image in a post enlarges it in the middle of the screen, and clicking anywhere, pressing Escape or scrolling puts it back. It is the `imageZoom` attachment, for custom post layouts; `npx @asbedb/melan-upgrade` adds it to yours.
+- Clicking an image in a post enlarges it in the middle of the screen, and clicking anywhere, pressing Escape or scrolling puts it back. Turn it off with `blog: { zoom: false }` in `melan.config.ts`, or with `zoom: false` in one post's frontmatter. It is the `imageZoom` attachment, for custom post layouts; `npx @asbedb/melan-upgrade` adds it to yours.
 
 **Fixes**
 

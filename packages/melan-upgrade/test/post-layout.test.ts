@@ -86,6 +86,7 @@ describe('addImageZoom', () => {
 		const source = [
 			'<script lang="ts">',
 			"\timport { imageSkeletons } from '@asbedb/melan';",
+			'\tlet { ...meta } = $props();',
 			'</script>',
 			'',
 			'<div {@attach imageSkeletons} class="blog-prose"></div>',
@@ -95,10 +96,11 @@ describe('addImageZoom', () => {
 		expect(result.status === 'added' && result.code).toBe(
 			[
 				'<script lang="ts">',
-				"\timport { imageSkeletons, imageZoom } from '@asbedb/melan';",
+				"\timport { blogConfig, imageSkeletons, imageZoom } from '@asbedb/melan';",
+				'\tlet { ...meta } = $props();',
 				'</script>',
 				'',
-				'<div {@attach imageSkeletons} {@attach imageZoom} class="blog-prose"></div>',
+				'<div {@attach imageSkeletons} {@attach blogConfig.zoom && meta.zoom !== false && imageZoom} class="blog-prose"></div>',
 				''
 			].join('\n')
 		);
@@ -107,5 +109,6 @@ describe('addImageZoom', () => {
 	it('skips a layout without imageSkeletons or a melan import', () => {
 		expect(addImageZoom(legacy.replace('{@attach imageSkeletons}', '')).status).toBe('skipped');
 		expect(addImageZoom('<div {@attach imageSkeletons}></div>\n').status).toBe('skipped');
+		expect(addImageZoom(legacy.replace('...meta', '...rest')).status).toBe('skipped');
 	});
 });

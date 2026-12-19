@@ -5,6 +5,9 @@
 export type LayoutResult =
 	{ status: 'added'; code: string } | { status: 'present' } | { status: 'skipped'; reason: string };
 
+// Off when `blog.zoom` or the post's `zoom` frontmatter is false.
+const ZOOM_ATTACH = 'blogConfig.zoom && meta.zoom !== false && imageZoom';
+
 /** What to add by hand, for a layout that isn't shaped like the template's. */
 export const PROGRESS_EDIT = `To add the reading progress bar, import \`blogConfig\` and \`ReadingProgress\` from \`@asbedb/melan\`, then:
 
@@ -25,10 +28,10 @@ export const PROGRESS_EDIT = `To add the reading progress bar, import \`blogConf
 \`\`\``;
 
 /** What to add by hand, for a layout that isn't shaped like the template's. */
-export const ZOOM_EDIT = `To enlarge images when they're clicked, import \`imageZoom\` from \`@asbedb/melan\`, then attach it to the element around the post's content, after any \`captionEmbeds\`:
+export const ZOOM_EDIT = `To enlarge images when they're clicked, import \`blogConfig\` and \`imageZoom\` from \`@asbedb/melan\`, then attach it to the element around the post's content, after any \`captionEmbeds\`:
 
 \`\`\`svelte
-<div {@attach imageZoom} class="blog-prose">
+<div {@attach ${ZOOM_ATTACH}} class="blog-prose">
 	{@render children?.()}
 </div>
 \`\`\``;
@@ -60,21 +63,31 @@ function addImports(list: string, names: string[], eol: string): string {
 
 const count = (text: string, part: string) => text.split(part).length - 1;
 
+/** The instance script's opening tag, if it's TypeScript, as the template's is. */
+function instanceScript(source: string) {
+	const script = /<script\b(?![^>]*\bmodule\b)(?![^>]*context\s*=\s*["']module["'])[^>]*>/.exec(
+		source
+	);
+	return script && /\blang\s*=\s*["']ts["']/.test(script[0]) ? script : null;
+}
+
+/** Whether the layout collects the frontmatter as `...meta` from `$props()`. */
+const hasMeta = (instance: string) =>
+	/\.\.\.meta\b[^}]*\}\s*(?::[^=]*)?=\s*\$props\(\)/.test(instance);
+
 /** Adds the reading progress bar to a post layout shaped like the 0.x template's. */
 export function addReadingProgress(source: string): LayoutResult {
 	if (/\bReadingProgress\b/.test(source)) return { status: 'present' };
 	const eol = source.includes('\r\n') ? '\r\n' : '\n';
 	const skip = (reason: string): LayoutResult => ({ status: 'skipped', reason });
 
-	const script = /<script\b(?![^>]*\bmodule\b)(?![^>]*context\s*=\s*["']module["'])[^>]*>/.exec(
-		source
-	);
-	if (!script || !/\blang\s*=\s*["']ts["']/.test(script[0])) {
+	const script = instanceScript(source);
+	if (!script) {
 		return skip("The layout isn't a TypeScript Svelte 5 component like the template's.");
 	}
 	const close = source.indexOf('</script>', script.index);
 	const instance = source.slice(script.index, close);
-	if (!/\.\.\.meta\b[^}]*\}\s*(?::[^=]*)?=\s*\$props\(\)/.test(instance)) {
+	if (!hasMeta(instance)) {
 		return skip("The layout doesn't collect the frontmatter as `...meta` from `$props()`.");
 	}
 	const imports = IMPORT.exec(instance);
@@ -120,7 +133,15 @@ export function addImageZoom(source: string): LayoutResult {
 	const eol = source.includes('\r\n') ? '\r\n' : '\n';
 	const skip = (reason: string): LayoutResult => ({ status: 'skipped', reason });
 
-	if (!IMPORT.test(source)) return skip("The layout doesn't import from `@asbedb/melan`.");
+	const script = instanceScript(source);
+	if (!script) {
+		return skip("The layout isn't a TypeScript Svelte 5 component like the template's.");
+	}
+	const instance = source.slice(script.index, source.indexOf('</script>', script.index));
+	if (!hasMeta(instance)) {
+		return skip("The layout doesn't collect the frontmatter as `...meta` from `$props()`.");
+	}
+	if (!IMPORT.test(instance)) return skip("The layout doesn't import from `@asbedb/melan`.");
 	const attach = /(\r?\n[ \t]*)?\{@attach imageSkeletons\}/g;
 	const found = [...source.matchAll(attach)];
 	if (found.length !== 1) {
@@ -130,11 +151,11 @@ export function addImageZoom(source: string): LayoutResult {
 	// Its own line if that's how the attributes are laid out.
 	let code = source.replace(attach, (match, line?: string) =>
 		line
-			? `${match}${line.replace(/^\r?\n/, eol)}{@attach imageZoom}`
-			: `${match} {@attach imageZoom}`
+			? `${match}${line.replace(/^\r?\n/, eol)}{@attach ${ZOOM_ATTACH}}`
+			: `${match} {@attach ${ZOOM_ATTACH}}`
 	);
 	code = code.replace(IMPORT, (match, list: string) =>
-		match.replace(list, addImports(list, ['imageZoom'], eol))
+		match.replace(list, addImports(list, ['blogConfig', 'imageZoom'], eol))
 	);
 	return { status: 'added', code };
 }

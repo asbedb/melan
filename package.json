@@ -16,7 +16,7 @@
 		"format": "pnpm -r format && prettier --write .",
 		"changeset": "changeset",
 		"version-packages": "changeset version && pnpm install --lockfile-only",
-		"release": "pnpm --filter @asbedb/melan --filter create-melan build && changeset publish"
+		"release": "pnpm --filter @asbedb/melan --filter create-melan --filter @asbedb/melan-upgrade build && changeset publish"
 	},
 	"devDependencies": {
 		"@changesets/cli": "^3.1.0",

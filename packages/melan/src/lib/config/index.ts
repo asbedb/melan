@@ -153,6 +153,11 @@ export interface BlogConfig {
 	 * frontmatter hides it on that post.
 	 */
 	progress: boolean;
+	/**
+	 * Clicking an image in a post enlarges it in the middle of the screen. Set to `false` to turn
+	 * this off on every post; `zoom: false` in a post's frontmatter turns it off on that post.
+	 */
+	zoom: boolean;
 }
 
 export type TagVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'link';
@@ -197,7 +202,8 @@ export const defaultBlogConfig: BlogConfig = {
 		variant: 'secondary',
 		hash: false
 	},
-	progress: true
+	progress: true,
+	zoom: true
 };
 
 /** Fills in the defaults for anything left out of `config`. */
@@ -220,7 +226,8 @@ export function resolveConfig(config: MelanConfig): ResolvedConfig {
 			codepen: { ...defaultBlogConfig.codepen, ...blog.codepen },
 			youtube: { ...defaultBlogConfig.youtube, ...blog.youtube },
 			tags: { ...defaultBlogConfig.tags, ...blog.tags },
-			progress: blog.progress ?? defaultBlogConfig.progress
+			progress: blog.progress ?? defaultBlogConfig.progress,
+			zoom: blog.zoom ?? defaultBlogConfig.zoom
 		}
 	};
 }

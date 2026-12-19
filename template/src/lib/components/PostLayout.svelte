@@ -91,7 +91,7 @@
 			{@attach youtubeEmbeds}
 			{@attach captionEmbeds}
 			{@attach imageSkeletons}
-			{@attach imageZoom}
+			{@attach blogConfig.zoom && meta.zoom !== false && imageZoom}
 			bind:this={body}
 			class="blog-prose lg:col-start-1 lg:row-start-1"
 		>
