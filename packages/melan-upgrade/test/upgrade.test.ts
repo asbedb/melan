@@ -102,7 +102,7 @@ describe('upgrade', () => {
 			expect(read('vite.config.ts')).toBe(templateFile('vite.config.ts'));
 			expect(read('.prettierignore')).toBe(templateFile('.prettierignore'));
 			expect(read('package.json')).toContain('"@asbedb/melan": "^1.0.0"');
-			// The layout gains the reading progress bar, though not the melan-* hook classes.
+			// The layout gains the reading progress bar and image zoom, though not the melan-* hook classes.
 			expect(read('src/lib/components/PostLayout.svelte')).toBe(
 				templateFile('src/lib/components/PostLayout.svelte').replace(
 					/ melan-[\w-]+|melan-[\w-]+ /g,
@@ -152,6 +152,7 @@ describe('upgrade', () => {
 			expect(text).toContain(
 				'`src/lib/Post.svelte`: reading progress bar not added: see Optional below.'
 			);
+			expect(text).toContain('`src/lib/Post.svelte`: image zoom not added: see Optional below.');
 
 			// Only the report was written.
 			for (const [file, content] of before) {

@@ -14,6 +14,7 @@
 		getSummary,
 		headingLinks,
 		imageSkeletons,
+		imageZoom,
 		normalizeTags,
 		PostCover,
 		PostHead,
@@ -90,6 +91,7 @@
 			{@attach youtubeEmbeds}
 			{@attach captionEmbeds}
 			{@attach imageSkeletons}
+			{@attach imageZoom}
 			bind:this={body}
 			class="blog-prose lg:col-start-1 lg:row-start-1"
 		>

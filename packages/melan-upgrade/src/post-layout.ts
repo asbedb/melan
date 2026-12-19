@@ -1,8 +1,8 @@
-// Adds 1.0's reading progress bar to a site's own post layout. Melan's built-in layout has it
-// already; a site that copied the template's PostLayout.svelte gets it here. Text edits, so the
+// Adds 1.0's reading progress bar and image zoom to a site's own post layout. Melan's built-in
+// layout has them already; a site that copied the template's PostLayout.svelte gets them here. Text edits, so the
 // file keeps its formatting, and only on the template's shape: anything else gets instructions.
 
-export type ProgressResult =
+export type LayoutResult =
 	{ status: 'added'; code: string } | { status: 'present' } | { status: 'skipped'; reason: string };
 
 /** What to add by hand, for a layout that isn't shaped like the template's. */
@@ -20,6 +20,15 @@ export const PROGRESS_EDIT = `To add the reading progress bar, import \`blogConf
 
 <!-- On the element around the post's content: -->
 <div bind:this={body} class="blog-prose">
+	{@render children?.()}
+</div>
+\`\`\``;
+
+/** What to add by hand, for a layout that isn't shaped like the template's. */
+export const ZOOM_EDIT = `To enlarge images when they're clicked, import \`imageZoom\` from \`@asbedb/melan\`, then attach it to the element around the post's content, after any \`captionEmbeds\`:
+
+\`\`\`svelte
+<div {@attach imageZoom} class="blog-prose">
 	{@render children?.()}
 </div>
 \`\`\``;
@@ -52,10 +61,10 @@ function addImports(list: string, names: string[], eol: string): string {
 const count = (text: string, part: string) => text.split(part).length - 1;
 
 /** Adds the reading progress bar to a post layout shaped like the 0.x template's. */
-export function addReadingProgress(source: string): ProgressResult {
+export function addReadingProgress(source: string): LayoutResult {
 	if (/\bReadingProgress\b/.test(source)) return { status: 'present' };
 	const eol = source.includes('\r\n') ? '\r\n' : '\n';
-	const skip = (reason: string): ProgressResult => ({ status: 'skipped', reason });
+	const skip = (reason: string): LayoutResult => ({ status: 'skipped', reason });
 
 	const script = /<script\b(?![^>]*\bmodule\b)(?![^>]*context\s*=\s*["']module["'])[^>]*>/.exec(
 		source
@@ -101,6 +110,31 @@ export function addReadingProgress(source: string): ProgressResult {
 		code.slice(end);
 	code = code.replace(IMPORT, (match, list: string) =>
 		match.replace(list, addImports(list, ['blogConfig', 'ReadingProgress'], eol))
+	);
+	return { status: 'added', code };
+}
+
+/** Adds image zoom to a post layout shaped like the 0.x template's, after its imageSkeletons. */
+export function addImageZoom(source: string): LayoutResult {
+	if (/\bimageZoom\b/.test(source)) return { status: 'present' };
+	const eol = source.includes('\r\n') ? '\r\n' : '\n';
+	const skip = (reason: string): LayoutResult => ({ status: 'skipped', reason });
+
+	if (!IMPORT.test(source)) return skip("The layout doesn't import from `@asbedb/melan`.");
+	const attach = /(\r?\n[ \t]*)?\{@attach imageSkeletons\}/g;
+	const found = [...source.matchAll(attach)];
+	if (found.length !== 1) {
+		return skip("The layout doesn't have exactly one `{@attach imageSkeletons}` to put it after.");
+	}
+
+	// Its own line if that's how the attributes are laid out.
+	let code = source.replace(attach, (match, line?: string) =>
+		line
+			? `${match}${line.replace(/^\r?\n/, eol)}{@attach imageZoom}`
+			: `${match} {@attach imageZoom}`
+	);
+	code = code.replace(IMPORT, (match, list: string) =>
+		match.replace(list, addImports(list, ['imageZoom'], eol))
 	);
 	return { status: 'added', code };
 }

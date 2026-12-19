@@ -253,6 +253,15 @@
 }
 */
 
+/* A darker backdrop behind an enlarged image, with square corners on the image.
+.melan-lightbox-backdrop {
+	background: rgb(0 0 0 / 0.85);
+}
+.melan-lightbox-image {
+	border-radius: 0;
+}
+*/
+
 /* Taller CodePen and YouTube embeds with square corners.
 .melan-codepen,
 .melan-youtube {

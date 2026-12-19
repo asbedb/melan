@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { addReadingProgress } from '../src/post-layout.ts';
+import { addImageZoom, addReadingProgress } from '../src/post-layout.ts';
 
 const here = import.meta.dirname;
 const lf = (text: string) => text.replace(/\r\n/g, '\n');
@@ -14,9 +14,16 @@ const current = lf(
 	)
 ).replace(/ melan-[\w-]+|melan-[\w-]+ /g, '');
 
+/** Both 1.0 additions, in the order the upgrade makes them. */
+const upgradeLayout = (source: string) => {
+	const progress = addReadingProgress(source);
+	if (progress.status !== 'added') return progress;
+	return addImageZoom(progress.code);
+};
+
 describe('addReadingProgress', () => {
-	it('gives the 0.x template layout the 1.0 template', () => {
-		const result = addReadingProgress(legacy);
+	it('gives the 0.x template layout the 1.0 template, with addImageZoom', () => {
+		const result = upgradeLayout(legacy);
 		expect(result.status).toBe('added');
 		expect(result.status === 'added' && result.code).toBe(current);
 	});
@@ -26,7 +33,7 @@ describe('addReadingProgress', () => {
 	});
 
 	it('keeps CRLF line endings', () => {
-		const result = addReadingProgress(legacy.replace(/\n/g, '\r\n'));
+		const result = upgradeLayout(legacy.replace(/\n/g, '\r\n'));
 		expect(result.status === 'added' && result.code).toBe(current.replace(/\n/g, '\r\n'));
 	});
 
@@ -67,5 +74,38 @@ describe('addReadingProgress', () => {
 		expect(addReadingProgress(noBody).status).toBe('skipped');
 		const named = legacy.replace('...meta', '...frontmatter');
 		expect(addReadingProgress(named).status).toBe('skipped');
+	});
+});
+
+describe('addImageZoom', () => {
+	it('leaves a layout that has it alone', () => {
+		expect(addImageZoom(current)).toEqual({ status: 'present' });
+	});
+
+	it('adds it after imageSkeletons on the same line', () => {
+		const source = [
+			'<script lang="ts">',
+			"\timport { imageSkeletons } from '@asbedb/melan';",
+			'</script>',
+			'',
+			'<div {@attach imageSkeletons} class="blog-prose"></div>',
+			''
+		].join('\n');
+		const result = addImageZoom(source);
+		expect(result.status === 'added' && result.code).toBe(
+			[
+				'<script lang="ts">',
+				"\timport { imageSkeletons, imageZoom } from '@asbedb/melan';",
+				'</script>',
+				'',
+				'<div {@attach imageSkeletons} {@attach imageZoom} class="blog-prose"></div>',
+				''
+			].join('\n')
+		);
+	});
+
+	it('skips a layout without imageSkeletons or a melan import', () => {
+		expect(addImageZoom(legacy.replace('{@attach imageSkeletons}', '')).status).toBe('skipped');
+		expect(addImageZoom('<div {@attach imageSkeletons}></div>\n').status).toBe('skipped');
 	});
 });

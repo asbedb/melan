@@ -5,7 +5,7 @@ import path from 'node:path';
 import { check_template } from '@mdsvex/migrate';
 import { compare } from './compare.ts';
 import { migratePost } from './migrate-post.ts';
-import { addReadingProgress, PROGRESS_EDIT } from './post-layout.ts';
+import { addImageZoom, addReadingProgress, PROGRESS_EDIT, ZOOM_EDIT } from './post-layout.ts';
 import { renderAll, type Pipeline } from './render.ts';
 import { formatReport, isClean, type FileChange, type PostResult, type Report } from './report.ts';
 import { bumpMelan, ignorePosts, MELAN_RANGE, usesPrettier } from './site-files.ts';
@@ -86,21 +86,31 @@ export async function upgrade(site: Site, options: UpgradeOptions = {}): Promise
 				const summary = notes.map((note) => `Line ${note.line}: ${note.message}`).join('\n');
 				files.push({ file, summary, manual: true });
 			}
-			// The reading progress bar is new in 1.0 and optional, so a layout it can't go in
-			// still upgrades cleanly: the report says how to add it.
-			const progress = addReadingProgress(layoutSource);
-			if (progress.status === 'added') {
-				writes.set(layoutFile, progress.code);
-				files.push({ file, summary: 'reading progress bar added.' });
-			} else if (progress.status === 'skipped') {
-				files.push({
-					file,
-					summary: 'reading progress bar not added: see Optional below.',
-					details: `${progress.reason}\n\n${PROGRESS_EDIT}`
-				});
-			} else if (!notes.length) {
-				files.push({ file, summary: 'works as it is.' });
+			// The reading progress bar and image zoom are new in 1.0 and optional, so a layout
+			// they can't go in still upgrades cleanly: the report says how to add them.
+			const features = [
+				{ name: 'reading progress bar', add: addReadingProgress, edit: PROGRESS_EDIT },
+				{ name: 'image zoom', add: addImageZoom, edit: ZOOM_EDIT }
+			];
+			let code = layoutSource;
+			let reported = false;
+			for (const feature of features) {
+				const result = feature.add(code);
+				if (result.status === 'added') {
+					code = result.code;
+					reported = true;
+					files.push({ file, summary: `${feature.name} added.` });
+				} else if (result.status === 'skipped') {
+					reported = true;
+					files.push({
+						file,
+						summary: `${feature.name} not added: see Optional below.`,
+						details: `${result.reason}\n\n${feature.edit}`
+					});
+				}
 			}
+			if (code !== layoutSource) writes.set(layoutFile, code);
+			if (!reported && !notes.length) files.push({ file, summary: 'works as it is.' });
 		}
 	} else {
 		files.push({ file: 'vite.config.ts', summary: `Not found.\n\n${MANUAL_EDIT}`, manual: true });

@@ -84,6 +84,11 @@
 		animation: image-fade-in 300ms ease-out;
 	}
 
+	/* Images that enlarge when clicked (blog/image-zoom.ts). */
+	& img[data-zoomable] {
+		cursor: zoom-in;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		& img[data-loading] {
 			animation: none;
