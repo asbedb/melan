@@ -1,26 +1,23 @@
 // Loaded by vite.config.ts (through mdsvex.ts) at build time — keep imports relative.
+import type { NodeView } from 'mdsvex';
 
 const WORDS_PER_MINUTE = 230;
 
-interface Node {
-	type: string;
-	value?: string;
-	children?: Node[];
-}
+/** Node types whose text a reader doesn't read: markup, scripts and the frontmatter. */
+const SKIP = new Set(['frontmatter', 'html_comment', 'svelte_block', 'script', 'style']);
 
-function countWords(node: Node): number {
-	if (node.type === 'yaml') return 0;
-	if (typeof node.value === 'string' && node.type !== 'html') {
-		return node.value.split(/\s+/).filter(Boolean).length;
+function countWords(node: NodeView): number {
+	if (SKIP.has(node.type)) return 0;
+	if (node.first_child === null) {
+		return node.text_content.split(/\s+/).filter(Boolean).length;
 	}
-	return (node.children ?? []).reduce((sum, child) => sum + countWords(child), 0);
+	let sum = 0;
+	for (let child: NodeView | null = node.first_child; child; child = child.next)
+		sum += countWords(child);
+	return sum;
 }
 
-/** Remark plugin that adds `readingTime` (in minutes) to the frontmatter unless it's already set. */
-export function remarkReadingTime() {
-	return (tree: Node, file: { data: { fm?: Record<string, unknown> } }) => {
-		const fm = (file.data.fm ??= {});
-		if (fm.readingTime != null) return;
-		fm.readingTime = Math.max(1, Math.round(countWords(tree) / WORDS_PER_MINUTE));
-	};
+/** Minutes to read the document under `root`, at least 1. */
+export function readingTime(root: NodeView): number {
+	return Math.max(1, Math.round(countWords(root) / WORDS_PER_MINUTE));
 }
