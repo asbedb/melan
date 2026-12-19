@@ -11,7 +11,8 @@ export default defineConfig({
 		routes: [
 			{ href: '/', label: 'Home', nav: false },
 			{ href: '/about', label: 'About' },
-			{ href: '/blog', label: 'Blog' }
+			{ href: '/blog', label: 'Blog' },
+			{ href: '/gallery', label: 'Gallery' }
 		],
 		accent: {
 			light: 'oklch(0.3994 0.156 210.49)',
