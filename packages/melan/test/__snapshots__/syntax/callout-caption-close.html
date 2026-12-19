@@ -1,0 +1,48 @@
+<!-- metadata
+{
+  "title": "Embeds and captions right before a callout closes",
+  "readingTime": 1,
+  "headings": []
+}
+-->
+<pre data-layout-props="">{
+  "title": "Embeds and captions right before a callout closes",
+  "readingTime": 1,
+  "headings": []
+}</pre>
+<article>
+<p>A <code>caption:</code> line, an embed or a bare image straight before the closing <code>:::</code> stays part of the
+callout, and the callout closes there.</p>
+<div class="callout callout-note" role="note">
+<p class="callout-title">Note</p>
+<figure class="captioned-image" data-caption="The last line of the callout">
+<img alt="A placeholder" decoding="async" height="487" loading="lazy" src="/img/placeholder-inline-1.jpg" width="730">
+<figcaption>The last line of the callout</figcaption>
+</figure>
+</div>
+<div class="callout callout-tip" role="note">
+<p class="callout-title">Tip</p>
+<p>A captioned image, with another callout straight after:</p>
+<figure class="captioned-image" data-caption="Still inside the tip">
+<img alt="A placeholder" decoding="async" height="412" loading="lazy" src="/img/placeholder-inline-2.jpg" width="737">
+<figcaption>Still inside the tip</figcaption>
+</figure>
+</div>
+<div class="callout callout-important" role="note">
+<p class="callout-title">Important</p>
+<p>Straight after the tip.</p>
+</div>
+<div class="callout callout-warning" role="note">
+<p class="callout-title">Warning</p>
+<div class="youtube-embed" data-id="rv3Yq-B8qp4">
+<a class="external-link" href="https://www.youtube.com/watch?v=rv3Yq-B8qp4" rel="nofollow noopener noreferrer" target="_blank">Watch the video on YouTube</a>
+</div>
+</div>
+<div class="callout callout-caution" role="note">
+<p class="callout-title">Caution</p>
+<div class="codepen-embed" data-pen="abcDEF" data-user="your-name">
+<a class="external-link" href="https://codepen.io/your-name/pen/abcDEF" rel="nofollow noopener noreferrer" target="_blank">See the pen on CodePen</a>
+</div>
+</div>
+<p>This paragraph is outside every callout.</p>
+</article>

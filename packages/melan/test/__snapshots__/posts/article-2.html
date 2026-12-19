@@ -1,0 +1,317 @@
+<!-- metadata
+{
+  "title": "Code Blocks, Highlighting and Copy Buttons",
+  "date": "2026-10-10T00:00:00.000Z",
+  "updated": "2026-10-20T00:00:00.000Z",
+  "excerpt": "A sample post full of code samples, for checking syntax highlighting in light and dark mode.",
+  "author": "Jane Doe",
+  "cover": "/img/covers/placeholder-cover-2.jpg",
+  "coveralt": "Red, green and blue circles overlapping to mix into yellow, cyan, magenta and white",
+  "tags": "Development, Tutorial",
+  "readingTime": 1,
+  "headings": [
+    {
+      "depth": 2,
+      "text": "TypeScript",
+      "id": "typescript"
+    },
+    {
+      "depth": 2,
+      "text": "Svelte",
+      "id": "svelte"
+    },
+    {
+      "depth": 2,
+      "text": "Shell",
+      "id": "shell"
+    },
+    {
+      "depth": 2,
+      "text": "Inline code",
+      "id": "inline-code"
+    },
+    {
+      "depth": 2,
+      "text": "A longer example",
+      "id": "a-longer-example"
+    }
+  ]
+}
+-->
+<pre data-layout-props="">{
+  "title": "Code Blocks, Highlighting and Copy Buttons",
+  "date": "2026-10-10T00:00:00.000Z",
+  "updated": "2026-10-20T00:00:00.000Z",
+  "excerpt": "A sample post full of code samples, for checking syntax highlighting in light and dark mode.",
+  "author": "Jane Doe",
+  "cover": "/img/covers/placeholder-cover-2.jpg",
+  "coveralt": "Red, green and blue circles overlapping to mix into yellow, cyan, magenta and white",
+  "tags": "Development, Tutorial",
+  "readingTime": 1,
+  "headings": [
+    {
+      "depth": 2,
+      "text": "TypeScript",
+      "id": "typescript"
+    },
+    {
+      "depth": 2,
+      "text": "Svelte",
+      "id": "svelte"
+    },
+    {
+      "depth": 2,
+      "text": "Shell",
+      "id": "shell"
+    },
+    {
+      "depth": 2,
+      "text": "Inline code",
+      "id": "inline-code"
+    },
+    {
+      "depth": 2,
+      "text": "A longer example",
+      "id": "a-longer-example"
+    }
+  ]
+}</pre>
+<article>
+<p>This sample post is mostly code. Hover over a block to show its copy button, and switch themes to check both highlight palettes.</p>
+<h2 id="typescript">TypeScript<a aria-label="Link to this section" class="heading-anchor" href="#typescript">#</a>
+</h2>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok keyword">interface</span>
+<span class="tok class_name">Post</span>
+<span class="tok punctuation">{</span>
+</span>
+<span class="l">
+<span class="tok property">slug</span>
+<span class="tok punctuation">:</span>
+<span class="tok type">string</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok property">title</span>
+<span class="tok punctuation">:</span>
+<span class="tok type">string</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok property">date</span>
+<span class="tok operator">?</span>
+<span class="tok punctuation">:</span>
+<span class="tok type">string</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok punctuation">}</span>
+</span>
+<span class="l">
+</span>
+<span class="l">
+<span class="tok keyword">export</span>
+<span class="tok keyword">function</span>
+<span class="tok function">sortByDate</span>
+<span class="tok punctuation">(</span>
+<span class="tok parameter">posts</span>
+<span class="tok punctuation">:</span>
+<span class="tok type">Post</span>
+<span class="tok punctuation">[]):</span>
+<span class="tok type">Post</span>
+<span class="tok punctuation">[]</span>
+<span class="tok punctuation">{</span>
+</span>
+<span class="l">
+<span class="tok keyword">return</span>
+<span class="tok punctuation">[</span>
+<span class="tok operator">...</span>
+<span class="tok identifier">posts</span>
+<span class="tok punctuation">].</span>
+<span class="tok function">sort</span>
+<span class="tok punctuation">((</span>
+<span class="tok parameter">a</span>
+<span class="tok punctuation">,</span>
+<span class="tok parameter">b</span>
+<span class="tok punctuation">)</span>
+<span class="tok operator">=></span>
+<span class="tok punctuation">(</span>
+<span class="tok identifier">b</span>
+<span class="tok punctuation">.</span>
+<span class="tok identifier">date</span>
+<span class="tok operator">??</span>
+<span class="tok string">''</span>
+<span class="tok punctuation">).</span>
+<span class="tok function">localeCompare</span>
+<span class="tok punctuation">(</span>
+<span class="tok identifier">a</span>
+<span class="tok punctuation">.</span>
+<span class="tok identifier">date</span>
+<span class="tok operator">??</span>
+<span class="tok string">''</span>
+<span class="tok punctuation">));</span>
+</span>
+<span class="l">
+<span class="tok punctuation">}</span>
+</span>
+</code>
+</pre>
+</div>
+<h2 id="svelte">Svelte<a aria-label="Link to this section" class="heading-anchor" href="#svelte">#</a>
+</h2>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok punctuation">&lt;</span>
+<span class="tok tag_name">script</span>
+<span class="tok attr_name">lang</span>
+<span class="tok operator">=</span>
+<span class="tok string">"ts"</span>
+<span class="tok punctuation">></span>
+</span>
+<span class="l">
+<span class="tok keyword">let</span>
+<span class="tok identifier">count</span>
+<span class="tok operator">=</span>
+<span class="tok function">$state</span>
+<span class="tok punctuation">(</span>
+<span class="tok number">0</span>
+<span class="tok punctuation">);</span>
+</span>
+<span class="l">
+<span class="tok punctuation">&lt;/</span>
+<span class="tok tag_name">script</span>
+<span class="tok punctuation">></span>
+</span>
+<span class="l">
+</span>
+<span class="l">
+<span class="tok punctuation">&lt;</span>
+<span class="tok tag_name">button</span>
+<span class="tok attr_name">onclick</span>
+<span class="tok operator">=</span>
+<span class="tok expression">{</span>
+<span class="tok punctuation">()</span>
+<span class="tok operator">=></span>
+<span class="tok identifier">count</span>
+<span class="tok operator">++</span>
+<span class="tok expression">}</span>
+<span class="tok punctuation">></span>
+</span>
+<span class="l">	Clicked <span class="tok expression">{</span>
+<span class="tok identifier">count</span>
+<span class="tok expression">}</span>
+</span>
+<span class="l">
+<span class="tok expression">{</span>
+<span class="tok identifier">count</span>
+<span class="tok operator">===</span>
+<span class="tok number">1</span>
+<span class="tok operator">?</span>
+<span class="tok string">'time'</span>
+<span class="tok punctuation">:</span>
+<span class="tok string">'times'</span>
+<span class="tok expression">}</span>
+</span>
+<span class="l">
+<span class="tok punctuation">&lt;/</span>
+<span class="tok tag_name">button</span>
+<span class="tok punctuation">></span>
+</span>
+</code>
+</pre>
+</div>
+<h2 id="shell">Shell<a aria-label="Link to this section" class="heading-anchor" href="#shell">#</a>
+</h2>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok identifier">pnpm</span>
+<span class="tok identifier">install</span>
+</span>
+<span class="l">
+<span class="tok identifier">pnpm</span>
+<span class="tok identifier">dev</span>
+<span class="tok operator">--</span>
+<span class="tok identifier">open</span>
+</span>
+</code>
+</pre>
+</div>
+<h2 id="inline-code">Inline code<a aria-label="Link to this section" class="heading-anchor" href="#inline-code">#</a>
+</h2>
+<p>Short snippets such as <code>const answer = 42</code> or <code>pnpm build</code> sit inside the paragraph and get a subtle background.</p>
+<p>
+<img alt="The Vite logo, a yellow lightning bolt over a purple triangle" decoding="async" height="412" loading="lazy" src="/img/placeholder-inline-2.jpg" width="737">
+</p>
+<h2 id="a-longer-example">A longer example<a aria-label="Link to this section" class="heading-anchor" href="#a-longer-example">#</a>
+</h2>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok comment">// Debounce a function so it only runs after `wait` ms of quiet.</span>
+</span>
+<span class="l">
+<span class="tok keyword">export</span>
+<span class="tok keyword">function</span>
+<span class="tok function">debounce</span>
+<span class="tok punctuation">(</span>
+<span class="tok parameter">fn</span>
+<span class="tok punctuation">,</span>
+<span class="tok parameter">wait</span>
+<span class="tok operator">=</span>
+<span class="tok number">200</span>
+<span class="tok punctuation">)</span>
+<span class="tok punctuation">{</span>
+</span>
+<span class="l">
+<span class="tok keyword">let</span>
+<span class="tok identifier">timer</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok keyword">return</span>
+<span class="tok punctuation">(</span>
+<span class="tok operator">...</span>
+<span class="tok parameter">args</span>
+<span class="tok punctuation">)</span>
+<span class="tok operator">=></span>
+<span class="tok punctuation">{</span>
+</span>
+<span class="l">
+<span class="tok function">clearTimeout</span>
+<span class="tok punctuation">(</span>
+<span class="tok identifier">timer</span>
+<span class="tok punctuation">);</span>
+</span>
+<span class="l">
+<span class="tok identifier">timer</span>
+<span class="tok operator">=</span>
+<span class="tok function">setTimeout</span>
+<span class="tok punctuation">(()</span>
+<span class="tok operator">=></span>
+<span class="tok function">fn</span>
+<span class="tok punctuation">(</span>
+<span class="tok operator">...</span>
+<span class="tok identifier">args</span>
+<span class="tok punctuation">),</span>
+<span class="tok identifier">wait</span>
+<span class="tok punctuation">);</span>
+</span>
+<span class="l">
+<span class="tok punctuation">};</span>
+</span>
+<span class="l">
+<span class="tok punctuation">}</span>
+</span>
+</code>
+</pre>
+</div>
+<p>That’s enough code for one post.</p>
+</article>
