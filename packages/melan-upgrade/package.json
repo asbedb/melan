@@ -1,0 +1,61 @@
+{
+	"name": "@asbedb/melan-upgrade",
+	"version": "0.0.0",
+	"description": "Upgrade a Melan blog to Melan 1.x (mdsvex 1.x): rewrites posts and config so the site renders the same.",
+	"license": "GPL-3.0-or-later",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/asbedb/melan.git",
+		"directory": "packages/melan-upgrade"
+	},
+	"homepage": "https://github.com/asbedb/melan#readme",
+	"bugs": {
+		"url": "https://github.com/asbedb/melan/issues"
+	},
+	"keywords": [
+		"svelte",
+		"sveltekit",
+		"blog",
+		"mdsvex",
+		"migrate",
+		"upgrade"
+	],
+	"type": "module",
+	"bin": {
+		"melan-upgrade": "./dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "tsc",
+		"check": "tsc --noEmit",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"test": "vitest run",
+		"prepack": "pnpm build"
+	},
+	"dependencies": {
+		"@asbedb/melan": "workspace:^",
+		"@babel/parser": "^8.1.8",
+		"@mdsvex/migrate": "^0.2.1",
+		"magic-string": "^1.5.1",
+		"mdast-util-from-markdown": "^2.1.0"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/node": "^24.19.2",
+		"melan-legacy": "npm:@asbedb/melan@0.2.3",
+		"prettier": "^3.9.10",
+		"svelte": "^5.57.2",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.5",
+		"vitest": "^5.1.2"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

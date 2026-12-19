@@ -1,0 +1,293 @@
+/* ─── Component styles ──────────────────────────────────────────────────────────────────────
+   Restyle Melan's navbar, footer, post cards and the rest with plain CSS. Every block below is
+   commented out: delete the opening and closing comment markers around one to switch it on,
+   then change the values. Each example stands on its own, so take only the ones you want.
+
+   How it works:
+   - Every Melan component carries fixed `melan-*` classes (listed in docs/customising.md).
+     They're part of Melan's public API, so they won't change without a major version.
+   - Melan styles its components with Tailwind utility classes, which sit in a CSS layer. Rules
+     in this file aren't in a layer, so they win without needing `!important`.
+   - Because they win over every utility, setting a property here also replaces its hover,
+     dark-mode and screen-size variants. If you set a card's background, set its `:hover`
+     background too.
+   - States use attributes rather than classes: the current page's link has
+     `aria-current="page"`, the active contents entry has `aria-current="location"`.
+   - Dark mode adds `.dark` to <html>: write `.dark .melan-navbar { … }` for a dark-only rule.
+   - Tailwind's `@apply` works here too, e.g. `.melan-footer { @apply bg-muted; }`.
+   - Use the colour variables (var(--ink), var(--muted) …) and the site follows your theme in
+     both modes. */
+
+/* ─── Navbar ─────────────────────────────────────────────────────────────────────────────── */
+
+/* A solid bar instead of the frosted, see-through one.
+.melan-navbar {
+	background: var(--background);
+	backdrop-filter: none;
+}
+*/
+
+/* A taller bar with a bigger site name.
+.melan-navbar-inner {
+	height: 5rem;
+}
+.melan-navbar-brand {
+	font-size: 2.25rem;
+}
+.melan-brand-icon {
+	height: 3rem;
+}
+*/
+
+/* Navbar links without the underline, with the current page in the accent colour.
+.melan-navbar-link {
+	text-decoration: none;
+	font-weight: 500;
+}
+.melan-navbar-link[aria-current='page'] {
+	color: var(--ink);
+}
+*/
+
+/* The phone menu: wider, and the current page marked with an accent bar.
+.melan-menu {
+	width: 20rem;
+}
+.melan-menu-link[aria-current='page'] {
+	box-shadow: inset 3px 0 0 var(--ink);
+}
+*/
+
+/* Hide the light and dark mode button.
+.melan-mode-toggle {
+	display: none;
+}
+*/
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────────────────── */
+
+/* A shaded footer with links in the accent colour.
+.melan-footer {
+	background: var(--muted);
+}
+.melan-footer-link {
+	color: var(--ink);
+}
+*/
+
+/* Everything centred and stacked.
+.melan-footer-inner {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+.melan-footer-credit {
+	margin-inline-start: 0;
+}
+*/
+
+/* ─── Post cards (blog index and latest posts) ───────────────────────────────────────────── */
+
+/* Cards that lift on hover instead of shading.
+.melan-post-card {
+	transition:
+		transform 150ms,
+		box-shadow 150ms;
+}
+.melan-post-card:hover {
+	background: var(--card);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 25px -10px rgb(0 0 0 / 0.25);
+}
+*/
+
+/* Square corners, no border, and a taller cover image.
+.melan-post-card {
+	border: none;
+	border-radius: 0;
+}
+.melan-post-card-cover {
+	aspect-ratio: 4 / 3;
+	border: none;
+}
+*/
+
+/* Card titles in the body colour, summaries shown in full.
+.melan-post-card-title {
+	color: var(--foreground);
+}
+.melan-post-card-summary {
+	-webkit-line-clamp: unset;
+	line-clamp: unset;
+}
+*/
+
+/* Two cards per row on large screens instead of three.
+@media (width >= 64rem) {
+	.melan-post-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+*/
+
+/* ─── Blog index and latest posts ────────────────────────────────────────────────────────── */
+
+/* Hide the post count under the blog title.
+.melan-blog-index-count {
+	display: none;
+}
+*/
+
+/* Centre the "Latest posts" heading on the homepage.
+.melan-latest-posts-title {
+	text-align: center;
+}
+*/
+
+/* ─── Tags ───────────────────────────────────────────────────────────────────────────────── */
+
+/* Pill-shaped tags in the accent colour.
+.melan-tag {
+	border-radius: 9999px;
+	border-color: var(--ink);
+	color: var(--ink);
+}
+*/
+
+/* ─── Posts ──────────────────────────────────────────────────────────────────────────────── */
+
+/* A centred post header with the title in the body colour.
+.melan-post-header {
+	align-items: center;
+	text-align: center;
+}
+.melan-post-title {
+	color: var(--foreground);
+}
+.melan-post-header .melan-post-meta,
+.melan-post-header .melan-tags {
+	justify-content: center;
+}
+*/
+
+/* Date and reading time separated by a bar instead of a dot.
+.melan-post-meta > :not(:last-child)::after {
+	content: '|';
+}
+*/
+
+/* A cover image without the frame and rounded corners.
+.melan-post-cover {
+	border: none;
+	border-radius: 0;
+}
+*/
+
+/* Hide the dividing lines above the post body and the next and previous links.
+.melan-post-separator {
+	display: none;
+}
+*/
+
+/* A wider "On this page" column on large screens.
+@media (width >= 64rem) {
+	.melan-post-columns {
+		grid-template-columns: minmax(0, 1fr) 18rem;
+	}
+}
+*/
+
+/* The contents: the current section in the accent colour, subheadings smaller.
+.melan-toc-link[aria-current='location'] {
+	color: var(--ink);
+}
+.melan-toc-link[data-depth='3'],
+.melan-toc-link[data-depth='4'] {
+	font-size: 0.8rem;
+}
+*/
+
+/* Next and previous post links with the accent colour on hover.
+.melan-post-nav-link:hover {
+	background: transparent;
+	border-color: var(--ink);
+}
+.melan-post-nav-link:hover .melan-post-nav-title {
+	color: var(--ink);
+}
+*/
+
+/* The reading progress bar thinner, in the primary colour, below a 4rem navbar.
+.melan-reading-progress {
+	top: 4rem;
+	height: 2px;
+}
+.melan-reading-progress-bar {
+	background: var(--primary);
+}
+*/
+
+/* ─── Inside posts ───────────────────────────────────────────────────────────────────────────
+   Posts are styled on `.blog-prose` (see "Post text size and style" in docs/customising.md).
+   What Markdown turns into has its own classes: .callout (with .callout-note, -tip,
+   -important, -warning, -caution and .callout-title), .code-block, .math-block, .external-link
+   and .heading-anchor. Start these rules with `.blog-prose` so they win over Melan's. */
+
+/* Callouts with a thicker left border and no other edges.
+.blog-prose .callout {
+	border-width: 0 0 0 4px;
+	border-radius: 0;
+}
+*/
+
+/* Captions in italics, aligned left.
+.melan-caption {
+	font-style: italic;
+	text-align: left;
+}
+*/
+
+/* The code copy button in the accent colour.
+.melan-copy-button {
+	color: var(--ink);
+}
+*/
+
+/* A darker backdrop behind an enlarged image, with square corners on the image.
+.melan-lightbox-backdrop {
+	background: rgb(0 0 0 / 0.85);
+}
+.melan-lightbox-image {
+	border-radius: 0;
+}
+*/
+
+/* Taller CodePen and YouTube embeds with square corners.
+.melan-codepen,
+.melan-youtube {
+	border-radius: 0;
+	min-height: 30rem;
+}
+*/
+
+/* ─── Loaders ────────────────────────────────────────────────────────────────────────────── */
+
+/* The page loading bar in the accent colour, and thicker.
+.melan-page-loader {
+	height: 4px;
+}
+.melan-page-loader-bar {
+	background: var(--ink);
+}
+*/
+
+/* ─── Homepage hero (src/lib/components/Hero.svelte) ───────────────────────────────────────
+   The hero is your own file, so you can also change its classes directly. */
+
+/* The hero heading and summary centred.
+.melan-hero-title,
+.melan-hero-summary {
+	text-align: center;
+	margin-inline: auto;
+}
+*/

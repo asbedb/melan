@@ -12,9 +12,11 @@
 	} = $props();
 </script>
 
-<figure>
+<figure class="melan-figure">
 	<img {src} {alt} loading="lazy" decoding="async" {...rest} class="md-image" />
 	{#if caption}
-		<figcaption class="mt-2 text-center text-sm text-muted-foreground">{caption}</figcaption>
+		<figcaption class="melan-caption mt-2 text-center text-sm text-muted-foreground">
+			{caption}
+		</figcaption>
 	{/if}
 </figure>

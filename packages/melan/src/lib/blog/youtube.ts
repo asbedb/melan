@@ -1,12 +1,6 @@
 // Loaded by vite.config.ts (through mdsvex.ts) at build time — keep imports relative.
-import { EXTERNAL_LINK_CLASS } from './external-links.ts';
-
-interface Node {
-	type: string;
-	url?: string;
-	value?: string;
-	children?: Node[];
-}
+import type { NodeView, ParsePlugin } from 'mdsvex';
+import { replaceWithEmbed, soleUrl } from './embed.ts';
 
 /** Class on the placeholder a YouTube link becomes; blog/youtube-embeds.ts swaps in the embed. */
 export const YOUTUBE_CLASS = 'youtube-embed';
@@ -37,44 +31,28 @@ export function getYouTubeId(input: string, { allowBareId = true } = {}): string
 	return id && VIDEO_ID.test(id) ? id : null;
 }
 
-const escapeAttr = (s: string) =>
-	s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-
-/** The YouTube URL when a paragraph holds nothing but a YouTube link (or bare YouTube URL). */
-function tubeUrl(node: Node): { url: string; id: string } | undefined {
-	const kids = (node.children ?? []).filter((c) => !(c.type === 'text' && !c.value?.trim()));
-	if (kids.length !== 1) return;
-	const [kid] = kids;
-	const url = kid.type === 'link' ? kid.url : kid.type === 'text' ? kid.value?.trim() : undefined;
-	if (!url) return;
-
-	// Only real links: a paragraph that is just an 11-letter word ("programming") isn't a video.
-	const id = getYouTubeId(url, { allowBareId: false });
-	return id ? { url, id } : undefined;
-}
-
 /**
- * Remark plugin that turns a YouTube link on a line of its own into an embedded video. The
- * placeholder is a plain link, so it still works without JavaScript; the embed itself
- * is mounted in the browser so it can follow light and dark mode.
+ * Turns a YouTube link on a line of its own into an embedded video. The placeholder is a plain
+ * link, so it still works without JavaScript; the embed itself is mounted in the browser so it can
+ * follow light and dark mode.
  */
-export function remarkYouTube() {
-	return (tree: Node) => {
-		const visit = (node: Node) => {
-			if (node.type === 'paragraph') {
-				const match = tubeUrl(node);
-				if (!match) return;
-				node.type = 'html';
-				const href = `https://www.youtube.com/watch?v=${match.id}`;
-				node.value =
-					`<div class="${YOUTUBE_CLASS}" data-id="${escapeAttr(match.id)}">` +
-					`<a href="${href}" class="${EXTERNAL_LINK_CLASS}" target="_blank" rel="nofollow noopener noreferrer">` +
-					`Watch the video on YouTube</a></div>`;
-				delete node.children;
-				return;
-			}
-			node.children?.forEach(visit);
-		};
-		visit(tree);
-	};
-}
+export const youTubePlugin: ParsePlugin = {
+	name: 'melan-youtube',
+	sequential: true,
+	paragraph: {
+		parse(node: NodeView) {
+			return () => {
+				const url = soleUrl(node);
+				// Only real links: a paragraph that is just an 11-letter word ("programming") isn't a video.
+				const id = url && getYouTubeId(url, { allowBareId: false });
+				if (!id) return;
+				replaceWithEmbed(
+					node,
+					{ class: YOUTUBE_CLASS, 'data-id': id },
+					`https://www.youtube.com/watch?v=${id}`,
+					'Watch the video on YouTube'
+				);
+			};
+		}
+	}
+};

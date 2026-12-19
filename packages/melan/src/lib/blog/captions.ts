@@ -1,98 +1,95 @@
 // Loaded by vite.config.ts (through mdsvex.ts) at build time — keep imports relative.
-
-interface Node {
-	type: string;
-	url?: string;
-	alt?: string;
-	title?: string | null;
-	value?: string;
-	children?: Node[];
-	/** Width and height from remarkAssetPaths, for images found in `static/`. */
-	data?: { hProperties?: { width?: number; height?: number } };
-}
+import type { NodeView, ParsePlugin, PluginContext } from 'mdsvex';
+import { escapeAttributes } from './html-attributes.ts';
+import { sourceOf } from './sources.ts';
 
 /** Class on the placeholder a captioned image becomes; blog/caption-embeds.ts swaps in the component. */
 export const CAPTIONED_IMAGE_CLASS = 'captioned-image';
 
 const CAPTION = /^\s*caption:\s*/i;
 
-// Braces are escaped too: mdsvex output is compiled as Svelte, where `{` starts an expression.
-const escapeHtml = (s: string) =>
-	s
-		.replace(/&/g, '&amp;')
-		.replace(/"/g, '&quot;')
-		.replace(/</g, '&lt;')
-		.replace(/{/g, '&#123;')
-		.replace(/}/g, '&#125;');
-
-/** The plain text of a node, ignoring formatting such as emphasis or links. */
-const textOf = (node: Node): string =>
-	node.type === 'text' || node.type === 'inlineCode'
-		? (node.value ?? '')
-		: (node.children ?? []).map(textOf).join('');
-
-const isBlank = (node: Node) => node.type === 'text' && !node.value?.trim();
-
-/** The image when a paragraph starts with one, plus whatever follows it in the same paragraph. */
-function leadingImage(node: Node): { image: Node; rest: Node[] } | undefined {
-	const kids = (node.children ?? []).filter((c, i) => i > 0 || !isBlank(c));
-	const [image, ...rest] = kids;
-	return image?.type === 'image' && image.url ? { image, rest } : undefined;
+/**
+ * The plain text of a node, ignoring formatting such as emphasis or links. A `{…}` expression is
+ * kept as written, as Melan 0.x captions showed it; the parser keeps no text for one, so it is
+ * read from the post's source.
+ */
+function textOf(node: NodeView, source: string | undefined): string {
+	if (node.type === 'mustache') {
+		const { start, end } = node.position ?? {};
+		return source && start && end ? source.slice(start.offset, end.offset) : '{}';
+	}
+	if (!node.first_child) return node.text_content;
+	let text = '';
+	for (let child: NodeView | null = node.first_child; child; child = child.next)
+		text += textOf(child, source);
+	return text;
 }
 
-function placeholder(image: Node, caption: string): string {
-	const src = escapeHtml(image.url!);
-	const alt = escapeHtml(image.alt ?? '');
-	const title = image.title ? ` title="${escapeHtml(image.title)}"` : '';
-	const { width, height } = image.data?.hProperties ?? {};
-	const size = width && height ? ` width="${width}" height="${height}"` : '';
-	return (
-		`<figure class="${CAPTIONED_IMAGE_CLASS}" data-caption="${escapeHtml(caption)}">` +
-		`<img src="${src}" alt="${alt}"${title}${size} loading="lazy" decoding="async" />` +
-		(caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '') +
-		`</figure>`
-	);
+const offsetOf = (node: NodeView) => node.position?.start.offset ?? -1;
+
+const isBreak = (node: NodeView) =>
+	node.type === 'soft_break' || node.type === 'line_break' || node.type === 'hard_break';
+
+const isBlank = (node: NodeView) =>
+	isBreak(node) || (node.type === 'text' && !node.text_content.trim());
+
+/** The text of `node` and the siblings after it, line breaks read as spaces. */
+function textFrom(node: NodeView | null, source: string | undefined): string {
+	let text = '';
+	for (; node; node = node.next) text += isBreak(node) ? ' ' : textOf(node, source);
+	return text;
 }
 
 /**
- * Remark plugin that gives an image a caption when the line straight after it reads
- * `caption: …`, either on the next line or as the next paragraph. Runs after
- * remarkAssetPaths so the image path is already resolved.
+ * Gives an image a caption when the line straight after it reads `caption: …`, either on the next
+ * line or as the next paragraph. The paragraph becomes a `figure.captioned-image`. Runs after the
+ * asset paths plugin, so the image path is already resolved.
  */
-export function remarkCaptions() {
-	return (tree: Node) => {
-		const visit = (parent: Node) => {
-			const kids = parent.children;
-			if (!kids) return;
-			for (let i = 0; i < kids.length; i++) {
-				const node = kids[i];
-				if (node.type !== 'paragraph') {
-					visit(node);
-					continue;
-				}
-				const match = leadingImage(node);
-				if (!match) continue;
+export const captionsPlugin: ParsePlugin = {
+	name: 'melan-captions',
+	sequential: true,
+	paragraph: {
+		parse(node: NodeView, ctx: PluginContext) {
+			return () => {
+				// A caption paragraph an image before it took: a handler may only remove its own node.
+				const drop: Set<number> = (ctx.scratch.drop ??= new Set());
+				if (drop.has(offsetOf(node))) return node.remove();
 
-				let caption: string | undefined;
-				const after = match.rest.map(textOf).join('');
+				let image = node.first_child;
+				while (image && image.type === 'text' && !image.text_content.trim()) image = image.next;
+				if (image?.type !== 'image') return;
+
+				let caption: string;
+				const after = textFrom(image.next, sourceOf(ctx.filename));
 				if (after.trim()) {
 					// `![…](…)` then `caption: …` on the next line: one paragraph.
-					if (!CAPTION.test(after)) continue;
-					caption = after.replace(CAPTION, '');
+					if (!CAPTION.test(after)) return;
+					caption = after;
+					while (image.next) image.next.remove();
 				} else {
 					// The caption as its own paragraph after a blank line.
-					const next = kids[i + 1];
-					const text = next?.type === 'paragraph' ? textOf(next) : '';
-					if (!CAPTION.test(text)) continue;
-					caption = text.replace(CAPTION, '');
-					kids.splice(i + 1, 1);
+					let next = node.next;
+					while (next?.type === 'line_break') next = next.next;
+					const text =
+						next?.type === 'paragraph' ? textFrom(next.first_child, sourceOf(ctx.filename)) : '';
+					if (!CAPTION.test(text)) return;
+					caption = text;
+					drop.add(offsetOf(next!));
 				}
+				caption = caption.replace(CAPTION, '').trim().replace(/\s+/g, ' ');
 
+				for (let kid = node.first_child; kid && kid !== image; kid = node.first_child) {
+					if (!isBlank(kid)) break;
+					kid.remove();
+				}
 				node.type = 'html';
-				node.value = placeholder(match.image, caption.trim().replace(/\s+/g, ' '));
-				delete node.children;
-			}
-		};
-		visit(tree);
-	};
-}
+				node.attrs.tag = 'figure';
+				node.attrs.attributes = escapeAttributes({
+					class: CAPTIONED_IMAGE_CLASS,
+					'data-caption': caption
+				});
+				if (caption) node.append('html', { tag: 'figcaption' }).append('text', caption);
+			};
+		}
+	}
+};

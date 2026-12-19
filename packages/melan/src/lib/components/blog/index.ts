@@ -13,3 +13,4 @@ export { default as TableOfContents } from './TableOfContents.svelte';
 export { default as YouTube } from './YouTube.svelte';
 export { default as BlogIndex } from './BlogIndex.svelte';
 export { default as CaptionedImage } from './CaptionedImage.svelte';
+export { default as ReadingProgress } from './ReadingProgress.svelte';

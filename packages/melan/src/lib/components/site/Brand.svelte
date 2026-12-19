@@ -16,8 +16,13 @@
 
 {#if icon && display !== 'title'}
 	<!-- With the text beside it the icon is decorative; on its own it carries the site name. -->
-	<TintedImage src={asset(icon)} alt={showText ? '' : title} {tint} class="h-8 sm:h-9" />
+	<TintedImage
+		src={asset(icon)}
+		alt={showText ? '' : title}
+		{tint}
+		class="melan-brand-icon h-8 sm:h-9"
+	/>
 {/if}
 {#if showText}
-	<span class="min-w-0 truncate">{title}</span>
+	<span class="melan-brand-title min-w-0 truncate">{title}</span>
 {/if}

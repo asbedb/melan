@@ -322,22 +322,26 @@ blog: {
 	tags: {
 		variant: 'secondary',
 		hash: false
-	}
+	},
+	progress: true,
+	zoom: true
 }
 ```
 
-| Option            | Default         | What it does                                                                                                  |
-| ----------------- | --------------- | ------------------------------------------------------------------------------------------------------------- |
-| `locale`          | `'en-AU'`       | How dates are written, e.g. `'en-AU'` gives "22 October 2026", `'en-US'` gives "October 22, 2026".            |
-| `path`            | `'/blog'`       | The blog's URL **and** its folder under `src/routes`. See [Renaming the blog](#renaming-the-blog).            |
-| `assets.covers`   | `'/img/covers'` | Folder under `static/` for cover images. See [Image folders](#image-folders).                                 |
-| `assets.images`   | `'/img'`        | Folder under `static/` for images inside posts.                                                               |
-| `highlight.langs` |                 | Languages to highlight. Other languages are shown as plain text. See [Code highlighting](#code-highlighting). |
-| `codepen.height`  | `400`           | Height in pixels of [embedded pens](writing-posts.md#codepen-embeds).                                         |
-| `codepen.tabs`    | `'result'`      | Tabs a pen opens on, e.g. `'result'`, or `'html,result'` to show the HTML beside the result.                  |
-| `youtube.height`  | `400`           | Height in pixels of [embedded YouTube videos](writing-posts.md#youtube-embeds).                               |
-| `tags.variant`    | `'secondary'`   | How tags look. See [Tag styles](#tag-styles).                                                                 |
-| `tags.hash`       | `false`         | Show tags as `#tag`.                                                                                          |
+| Option            | Default         | What it does                                                                                                                                                                                                                      |
+| ----------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `locale`          | `'en-AU'`       | How dates are written, e.g. `'en-AU'` gives "22 October 2026", `'en-US'` gives "October 22, 2026".                                                                                                                                |
+| `path`            | `'/blog'`       | The blog's URL **and** its folder under `src/routes`. See [Renaming the blog](#renaming-the-blog).                                                                                                                                |
+| `assets.covers`   | `'/img/covers'` | Folder under `static/` for cover images. See [Image folders](#image-folders).                                                                                                                                                     |
+| `assets.images`   | `'/img'`        | Folder under `static/` for images inside posts.                                                                                                                                                                                   |
+| `highlight.langs` |                 | Languages to highlight. Other languages are shown as plain text. See [Code highlighting](#code-highlighting).                                                                                                                     |
+| `codepen.height`  | `400`           | Height in pixels of [embedded pens](writing-posts.md#codepen-embeds).                                                                                                                                                             |
+| `codepen.tabs`    | `'result'`      | Tabs a pen opens on, e.g. `'result'`, or `'html,result'` to show the HTML beside the result.                                                                                                                                      |
+| `youtube.height`  | `400`           | Height in pixels of [embedded YouTube videos](writing-posts.md#youtube-embeds).                                                                                                                                                   |
+| `tags.variant`    | `'secondary'`   | How tags look. See [Tag styles](#tag-styles).                                                                                                                                                                                     |
+| `tags.hash`       | `false`         | Show tags as `#tag`.                                                                                                                                                                                                              |
+| `progress`        | `true`          | A bar along the top of the window, in the [accent colour](#accent-the-accent-colour), that fills as readers move through a post. `false` hides it on every post; `progress: false` in a post's frontmatter hides it on that post. |
+| `zoom`            | `true`          | Clicking an image in a post [enlarges it](writing-posts.md#images). `false` turns this off on every post; `zoom: false` in a post's frontmatter turns it off on that post.                                                        |
 
 ### Tag styles
 
@@ -445,10 +449,10 @@ The other themes are `atom-one`, `solarized`, `night-owl`, `rose-pine`, `ayu` an
 
 ## Build options: `vite.config.ts`
 
-`vite.config.ts` loads `melan.config.ts` and hands it to Melan twice: `melan(config)` gives the components the config and finds your posts, and `melanPreprocess(config, …)` turns `.md` files into pages.
+`vite.config.ts` loads `melan.config.ts` and hands it to `melan()`. That gives the components the config, finds your posts, and turns `.md` files into pages with mdsvex.
 
 ```ts
-melanPreprocess(config, {
+melan(config, {
 	// The site's base path; see "Serving from a sub-path" in getting-started.md
 	base,
 	// The layout wrapped around every post. Delete this line to use Melan's built-in one.

@@ -24,9 +24,9 @@
 	<div
 		role="progressbar"
 		aria-label="Loading page"
-		class="page-loader fixed inset-x-0 top-0 z-60 h-0.5 overflow-hidden bg-primary/15"
+		class="melan-page-loader page-loader fixed inset-x-0 top-0 z-60 h-0.5 overflow-hidden bg-primary/15"
 	>
-		<div class="h-full w-1/3 rounded-full bg-primary"></div>
+		<div class="melan-page-loader-bar h-full w-1/3 rounded-full bg-primary"></div>
 	</div>
 {/if}
 

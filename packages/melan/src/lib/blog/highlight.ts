@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /** Turns code into highlighted HTML: a `<pre class="twinkleplop">` with a `<code>` inside. */
-type Highlight = (code: string) => string;
+export type Highlight = (code: string) => string;
 
 /** Names people write after ``` that aren't a Twinkleplop package name themselves. */
 const ALIASES: Record<string, string> = {

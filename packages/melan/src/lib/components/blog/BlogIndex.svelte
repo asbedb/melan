@@ -28,19 +28,19 @@
 	<title>{title} · {siteConfig.title}</title>
 </svelte:head>
 
-<main class="mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
-	<header class="flex flex-col gap-3">
-		<h1 class="scroll-m-20 text-3xl sm:text-4xl lg:text-5xl">
+<main class="melan-blog-index mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
+	<header class="melan-blog-index-header flex flex-col gap-3">
+		<h1 class="melan-blog-index-title scroll-m-20 text-3xl sm:text-4xl lg:text-5xl">
 			{title}
 		</h1>
-		<p class="text-lg text-muted-foreground">
+		<p class="melan-blog-index-count text-lg text-muted-foreground">
 			{allPosts.length}
 			{allPosts.length === 1 ? 'post' : 'posts'}
 		</p>
 	</header>
 
 	{#if tags.length}
-		<nav aria-label="Filter by tag" class="mt-8">
+		<nav aria-label="Filter by tag" class="melan-blog-index-tags mt-8">
 			<ul class="flex flex-wrap gap-2">
 				<li>
 					<Badge variant={activeTag ? 'outline' : 'default'} href={resolvePath(blogConfig.path)}>
@@ -61,13 +61,13 @@
 	{/if}
 
 	{#if posts.length}
-		<ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		<ul class="melan-post-grid mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each posts as post (post.slug)}
 				<li class="flex"><PostCard {post} /></li>
 			{/each}
 		</ul>
 	{:else}
-		<p class="mt-12 text-center text-muted-foreground">
+		<p class="melan-blog-index-empty mt-12 text-center text-muted-foreground">
 			{activeTag ? `No posts tagged “${activeTag}”.` : 'No posts yet.'}
 		</p>
 	{/if}

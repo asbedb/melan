@@ -21,16 +21,16 @@
 	const visibleLinks = $derived(links.filter((l) => isExternal(l.href) || isRouteEnabled(l.href)));
 </script>
 
-<footer class={cn('border-t', className)}>
+<footer class={cn('melan-footer border-t', className)}>
 	<div
-		class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+		class="melan-footer-inner mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
 	>
 		{#if filledText}
-			<p>{filledText}</p>
+			<p class="melan-footer-text">{filledText}</p>
 		{/if}
 
 		{#if visibleLinks.length}
-			<nav aria-label="Footer">
+			<nav aria-label="Footer" class="melan-footer-links">
 				<ul class="flex flex-wrap gap-x-5 gap-y-2">
 					{#each visibleLinks as link (link.href)}
 						{@const external = isExternal(link.href)}
@@ -40,7 +40,7 @@
 								href={external ? link.href : resolvePath(link.href)}
 								target={external ? '_blank' : undefined}
 								rel={external ? 'noopener noreferrer' : undefined}
-								class="decoration-ink underline-offset-4 transition-colors hover:text-foreground hover:underline"
+								class="melan-footer-link decoration-ink underline-offset-4 transition-colors hover:text-foreground hover:underline"
 							>
 								{link.label}
 								{#if isOtherSite(link.href)}
@@ -54,7 +54,7 @@
 		{/if}
 
 		{#if poweredBy}
-			<p class="sm:ms-auto">
+			<p class="melan-footer-credit sm:ms-auto">
 				Powered by
 				<a
 					href={MELAN_URL}

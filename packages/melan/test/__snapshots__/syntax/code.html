@@ -1,0 +1,180 @@
+<!-- metadata
+{
+  "title": "Code",
+  "readingTime": 1,
+  "headings": []
+}
+-->
+<pre data-layout-props="">{
+  "title": "Code",
+  "readingTime": 1,
+  "headings": []
+}</pre>
+<article>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok keyword">export</span>
+<span class="tok keyword">function</span>
+<span class="tok function">add</span>
+<span class="tok punctuation">(</span>
+<span class="tok parameter">a</span>
+<span class="tok punctuation">:</span>
+<span class="tok type">number</span>
+<span class="tok punctuation">,</span>
+<span class="tok parameter">b</span>
+<span class="tok punctuation">:</span>
+<span class="tok type">number</span>
+<span class="tok punctuation">)</span>
+<span class="tok punctuation">{</span>
+</span>
+<span class="l">
+<span class="tok keyword">return</span>
+<span class="tok identifier">a</span>
+<span class="tok operator">+</span>
+<span class="tok identifier">b</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok punctuation">}</span>
+</span>
+</code>
+</pre>
+</div>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok punctuation">&lt;</span>
+<span class="tok tag_name">script</span>
+<span class="tok punctuation">></span>
+</span>
+<span class="l">
+<span class="tok keyword">let</span>
+<span class="tok identifier">count</span>
+<span class="tok operator">=</span>
+<span class="tok function">$state</span>
+<span class="tok punctuation">(</span>
+<span class="tok number">0</span>
+<span class="tok punctuation">);</span>
+</span>
+<span class="l">
+<span class="tok punctuation">&lt;/</span>
+<span class="tok tag_name">script</span>
+<span class="tok punctuation">></span>
+</span>
+<span class="l">
+</span>
+<span class="l">
+<span class="tok punctuation">&lt;</span>
+<span class="tok tag_name">button</span>
+<span class="tok attr_name">onclick</span>
+<span class="tok operator">=</span>
+<span class="tok expression">{</span>
+<span class="tok punctuation">()</span>
+<span class="tok operator">=></span>
+<span class="tok identifier">count</span>
+<span class="tok operator">++</span>
+<span class="tok expression">}</span>
+<span class="tok punctuation">></span>
+<span class="tok expression">{</span>
+<span class="tok identifier">count</span>
+<span class="tok expression">}</span>
+<span class="tok punctuation">&lt;/</span>
+<span class="tok tag_name">button</span>
+<span class="tok punctuation">></span>
+</span>
+</code>
+</pre>
+</div>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok identifier">pnpm</span>
+<span class="tok identifier">add</span>
+<span class="tok operator">-</span>
+<span class="tok identifier">D</span> @<span class="tok identifier">twinkleplop</span>
+<span class="tok operator">/</span>
+<span class="tok identifier">python</span>
+</span>
+</code>
+</pre>
+</div>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>DISPLAY 'An unknown language'.</code>
+</pre>
+</div>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>No language at all, with {braces} and &lt;tags> &amp; ampersands.</code>
+</pre>
+</div>
+<p>Inline code with braces: <code>{ a: 1 }</code> and tags: <code>&lt;div></code>.</p>
+<p>An indented code block.</p>
+<p>Backslashes in code must survive:</p>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>
+<span class="l">
+<span class="tok keyword">const</span>
+<span class="tok constant">digits</span>
+<span class="tok operator">=</span>
+<span class="tok regex">/\d+\.\w*\s?/</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok keyword">const</span>
+<span class="tok constant">path</span>
+<span class="tok operator">=</span>
+<span class="tok string">'C:</span>
+<span class="tok string_escape">\\</span>
+<span class="tok string">Users</span>
+<span class="tok string_escape">\\</span>
+<span class="tok string">me'</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok keyword">const</span>
+<span class="tok constant">quote</span>
+<span class="tok operator">=</span>
+<span class="tok string">'it</span>
+<span class="tok string_escape">\'</span>
+<span class="tok string">s'</span>
+<span class="tok punctuation">;</span>
+</span>
+<span class="l">
+<span class="tok keyword">const</span>
+<span class="tok constant">accent</span>
+<span class="tok operator">=</span>
+<span class="tok string">'</span>
+<span class="tok string_escape">\u00e9</span>
+<span class="tok string">
+</span>
+<span class="tok string_escape">\x41</span>
+<span class="tok string">
+</span>
+<span class="tok string_escape">\b</span>
+<span class="tok string">
+</span>
+<span class="tok string_escape">\f</span>
+<span class="tok string">
+</span>
+<span class="tok string_escape">\v</span>
+<span class="tok string">
+</span>
+<span class="tok string_escape">\0</span>
+<span class="tok string">'</span>
+<span class="tok punctuation">;</span>
+</span>
+</code>
+</pre>
+</div>
+<div class="code-block group relative">
+<pre class="twinkleplop">
+<code>\frac{1}{2} \pi \$ \\ \n \t</code>
+</pre>
+</div>
+</article>

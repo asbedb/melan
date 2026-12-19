@@ -47,6 +47,8 @@ tags:
 | `canonical`   | The original URL, for posts first published somewhere else.                                                           |
 | `readingTime` | Minutes to read. Worked out from the word count unless you set it.                                                    |
 | `toc`         | `false` hides the "On this page" contents for this post.                                                              |
+| `progress`    | `false` hides the reading progress bar for this post.                                                                 |
+| `zoom`        | `false` stops images in this post enlarging when they're clicked.                                                     |
 
 ## Headings and the "On this page" contents
 
@@ -81,6 +83,8 @@ To use different folders, e.g. `static/cover` for covers, change `assets` in the
 
 Images get rounded corners from the post styles.
 
+Clicking an image in a post enlarges it in the middle of the screen. Clicking anywhere, pressing Escape or scrolling puts it back. Readers using a keyboard can tab to an image and press Enter. An image inside a link follows the link instead. To turn this off, set `zoom: false` in the post's frontmatter, or `blog: { zoom: false }` in `melan.config.ts` for every post.
+
 Images in `static/` get their width and height filled in when the site is built, so the page saves their space and doesn't jump as they load. Until an image arrives, its space shimmers, then the image fades in. Images in the post body also load lazily, only as they're scrolled near. Images from other sites can't be measured, so they still take up their space only once they load.
 
 ### Captions
@@ -94,7 +98,7 @@ caption: Check out this cool Svelte logo!
 
 - The caption can also go in its own paragraph, after a blank line.
 - An image without a `caption:` line stays a plain image.
-- Captions are plain text, so formatting such as `**bold**` or links is dropped.
+- Captions are plain text, so formatting such as `*bold*` or links is dropped.
 - The caption is extra to the alt text, not a replacement. Still describe the image in the square brackets.
 
 To caption an image from Svelte, or pass it other `<img>` attributes, use the component instead. The image path isn't looked up in the image folder here, so give the full path:
@@ -133,54 +137,55 @@ Wrap short snippets in single backticks, like `` `npm run build` ``, to show the
 
 ## Maths
 
-Equations are written in TeX and rendered with [KaTeX](https://katex.org). Wrap inline maths in single dollar signs, and put display maths on its own lines between double dollar signs:
+Equations are written in TeX and rendered with [KaTeX](https://katex.org). Wrap inline maths in a dollar sign and backticks, ``$`…`$``, and put display maths in a fenced `math` code block:
 
-```md
-The area of a circle is $A = \pi r^2$.
+````md
+The area of a circle is $`A = \pi r^2`$.
 
-$$
+```math
 \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
-$$
 ```
+````
 
 - Equations are rendered when the site is built, so they appear straight away and don't need any JavaScript in the browser.
 - Wide display equations scroll sideways on small screens rather than stretching the page.
-- If an equation has a mistake, the build prints a warning with the file and line, and the post shows the TeX in red where the equation would be.
-- For a dollar sign that isn't maths, escape it: `\$5`.
+- If an equation has a mistake, the build prints a warning naming the file, and the post shows the TeX in red where the equation would be.
+- A dollar sign on its own is just a dollar sign, so `$5` needs no escaping.
 
 See [KaTeX's supported functions](https://katex.org/docs/supported) for what you can write.
 
 ## YouTube embeds
 
-Paste a link to a YouTube video on a line of its own and it becomes an embedded video:
+Put a link to a YouTube video in angle brackets on a line of its own and it becomes an embedded video:
 
 ```md
 Check out this video:
 
-https://youtu.be/rv3Yq-B8qp4?si=9kmX3qK0v5CjXRmV
+<https://youtu.be/rv3Yq-B8qp4?si=9kmX3qK0v5CjXRmV>
 ```
 
+- The angle brackets keep the link exactly as written, so a `_` or `*` in it isn't read as formatting.
 - A YouTube link inside a sentence stays a normal link.
-- Without JavaScript, readers get a link to the pen instead.
+- Without JavaScript, readers get a link to the video instead.
 
-The height is set for every pen with embed in the blog config. See [Configuration](configuration.md#blog-config-srclibblogconfigts). To change them for one video, use the component instead:
+The height of every video is set with `youtube.height` in the blog config. See [Configuration](configuration.md#blog-config-srclibblogconfigts). To change it for one video, or start partway through, use the component instead:
 
 ```md
 <script>
 	import { YouTube } from '#lib/components/blog/index.ts';
 </script>
 
-<YouTube height={600} />
+<YouTube url="https://youtu.be/rv3Yq-B8qp4" start={30} height={600} />
 ```
 
 ## CodePen embeds
 
-Paste a link to a pen on a line of its own and it becomes an embedded, runnable pen:
+Put a link to a pen in angle brackets on a line of its own and it becomes an embedded, runnable pen:
 
 ```md
 Here's the demo:
 
-https://codepen.io/your-name/pen/abcDEF
+<https://codepen.io/your-name/pen/abcDEF>
 ```
 
 - Links to a pen's `pen`, `full`, `details` or `embed` view all work, as do team pens (`codepen.io/team/<team>/pen/<id>`).
@@ -210,8 +215,8 @@ Posts are sorted by `date`, newest first.
 
 The types are `note`, `tip`, `important`, `warning` and `caution`. Each has its own colour; notes use the site's [accent colour](configuration.md#accent-the-accent-colour).
 
-- The box gets a title from its type, e.g. "Note". Write your own after the type to replace it: `:::tip Did you know?`.
-- Anything goes inside: several paragraphs, lists, code blocks, images and embeds. When a callout ends with a list, leave a blank line before the closing `:::`, or Prettier indents it into the last list item. (It still works, it just looks odd.)
+- The box gets a title from its type, e.g. "Note". Write your own in square brackets after the type to replace it: `:::tip[Did you know?]`.
+- Anything goes inside: several paragraphs, lists, code blocks, images and embeds.
 - An unknown type, or a callout with no closing `:::`, shows as plain text, so a typo is easy to spot.
 
 ## Links
@@ -223,13 +228,26 @@ Write links the usual Markdown way: `[the SvelteKit docs](https://svelte.dev/doc
 
 Link underlines use the site's [accent colour](configuration.md#accent-the-accent-colour).
 
-## Tables, quotes and lists
+## Bold, italics, tables, quotes and lists
 
-Standard Markdown works as you'd expect. Wide tables scroll sideways on small screens rather than stretching the page, and quotes get a border in the accent colour.
+Posts are written in mdsvex's Markdown (PFM), which differs from the Markdown you may know in a few places:
+
+| Write                    | For                        |
+| ------------------------ | -------------------------- |
+| `*bold*`                 | **bold**                   |
+| `_italic_`               | _italic_                   |
+| ``$`x^2`$``              | inline maths               |
+| ` ```math ` fence        | display maths              |
+| `:::tip[A title]`        | a callout with a title     |
+| `<https://…>` on its own | a YouTube or CodePen embed |
+
+Prettier formats Markdown the older way and would change what posts mean, so the site's `.prettierignore` leaves posts (`/src/**/*.md`) alone. Keep that line if you edit the file.
+
+Tables, quotes and lists work as you'd expect. Wide tables scroll sideways on small screens rather than stretching the page, and quotes get a border in the accent colour.
 
 ## Using Svelte in a post
 
-Posts are processed by [mdsvex](https://mdsvex.pngwn.io), so you can import and use Svelte components inside the Markdown:
+Posts are processed by [mdsvex](https://mdsvex.pngwn.io) 1.x, so you can import and use Svelte components inside the Markdown:
 
 ```md
 <script>

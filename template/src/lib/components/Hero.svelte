@@ -75,14 +75,14 @@
 	);
 </script>
 
-<section class="relative isolate overflow-hidden border-b">
+<section class="melan-hero relative isolate overflow-hidden border-b">
 	<div
 		aria-hidden="true"
 		class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_70%)] bg-size-[3rem_3rem]"
 	></div>
 
 	<div class="mx-auto flex min-h-[calc(50svh-3.5rem)] max-w-6xl flex-col gap-3 px-4 py-8 sm:py-32">
-		<h1 class="text-5xl text-balance wrap-break-word sm:text-7xl lg:text-8xl">
+		<h1 class="melan-hero-title text-5xl text-balance wrap-break-word sm:text-7xl lg:text-8xl">
 			{heading}<span class="text-ink">.</span>
 		</h1>
 		{#if definition}
@@ -110,7 +110,9 @@
 		{#if eyebrow}
 			<code class="w-fit p-1.5 text-sm">{eyebrow}</code>
 		{/if}
-		<p class="max-w-4xl text-lg text-pretty text-muted-foreground sm:text-xl">{summary}</p>
+		<p class="melan-hero-summary max-w-4xl text-lg text-pretty text-muted-foreground sm:text-xl">
+			{summary}
+		</p>
 
 		{#if visibleActions.length}
 			<div class="flex flex-wrap gap-3">

@@ -1,4 +1,4 @@
-// `.md` files are compiled to Svelte components by melanPreprocess (vite.config.ts).
+// `.md` files are compiled to Svelte components by mdsvex, set up by melan() (vite.config.ts).
 declare module '*.md' {
 	import type { Component } from 'svelte';
 

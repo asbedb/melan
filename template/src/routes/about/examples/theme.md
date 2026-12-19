@@ -1,5 +1,5 @@
 ---
-layout: false
+template: false
 ---
 
 ```css

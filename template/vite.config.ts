@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { melan, melanPreprocess } from '@asbedb/melan/vite';
+import { melan } from '@asbedb/melan/vite';
 import { defineConfig } from 'vite';
 import config from './melan.config.ts';
 
@@ -13,7 +13,11 @@ const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		melan(config),
+		melan(config, {
+			base,
+			// The layout wrapped around every post. Delete this line to use Melan's built-in one.
+			layout: 'src/lib/components/PostLayout.svelte'
+		}),
 		sveltekit({
 			// Detects Vercel, Netlify, Cloudflare and other supported hosts at build time. For anywhere
 			// else, swap in a specific adapter, as described in Melan's getting started guide:
@@ -21,14 +25,7 @@ export default defineConfig({
 			adapter: adapter(),
 			paths: { base },
 			extensions: ['.svelte', '.md'],
-			preprocess: [
-				vitePreprocess(),
-				melanPreprocess(config, {
-					base,
-					// The layout wrapped around every post. Delete this line to use Melan's built-in one.
-					layout: 'src/lib/components/PostLayout.svelte'
-				})
-			]
+			preprocess: [vitePreprocess()]
 		})
 	]
 });

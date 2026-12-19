@@ -14,7 +14,7 @@
 </script>
 
 <!-- A tag badge linking to the blog index filtered to it, styled by `blog.tags` in the config. -->
-<Badge {variant} href={tagHref(tag)} class="gap-0" {...restProps}>
+<Badge {variant} href={tagHref(tag)} class="melan-tag gap-0" {...restProps}>
 	<!-- The # is hidden from screen readers, which would read "number sign". Kept on one line
 	     with the tag so no space renders between them. -->
 	{#if blogConfig.tags.hash}<span aria-hidden="true">#</span>{/if}{tag}

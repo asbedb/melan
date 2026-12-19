@@ -149,6 +149,51 @@ Some other changes that work the same way:
 
 Melan's full post styles are in `node_modules/@asbedb/melan/dist/styles/blog.css` if you want to see what's there. See the [Tailwind Typography docs](https://github.com/tailwindlabs/tailwindcss-typography) for every modifier.
 
+## Styling components
+
+The navbar, footer, post cards and every other Melan component can be restyled with plain CSS. **`src/routes/components.css`** is full of commented-out examples, one per component: delete the comment markers around one, change the values, and save.
+
+```css
+/* Cards that lift on hover instead of shading. */
+.melan-post-card:hover {
+	background: var(--card);
+	transform: translateY(-2px);
+}
+```
+
+Things to know:
+
+- Each component carries fixed `melan-*` classes, listed below. They're part of Melan's API, so they only change in a major version. Melan's other classes (`flex`, `border-b`, …) are Tailwind utilities that can change in any release, so don't aim your CSS at them.
+- Your rules win over Melan's without `!important`. That also means a property you set replaces its hover, dark-mode and screen-size variants. If you change a background, set the `:hover` one too.
+- States are attributes: the current page's link has `aria-current="page"`, the current contents entry has `aria-current="location"`, and contents links have `data-depth` (2, 3 …).
+- For a dark-mode-only rule, start the selector with `.dark`: `.dark .melan-navbar { … }`.
+- Tailwind's `@apply` works in the file: `.melan-footer { @apply bg-muted; }`.
+- Sites made before Melan 1.0 don't have `components.css`. Create it next to `layout.css` and add `@import './components.css';` straight after the `@asbedb/melan/styles.css` line, or write the rules into `layout.css` itself.
+
+| Component                        | Classes                                                                                                                                                           |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navbar                           | `melan-navbar`, `melan-navbar-inner`, `melan-navbar-brand`, `melan-navbar-links`, `melan-navbar-link`                                                             |
+| Brand (in the navbar)            | `melan-brand-icon`, `melan-brand-title`                                                                                                                           |
+| Phone menu                       | `melan-menu-button`, `melan-menu`, `melan-menu-title`, `melan-menu-links`, `melan-menu-link`                                                                      |
+| Light and dark mode button       | `melan-mode-toggle`                                                                                                                                               |
+| Footer                           | `melan-footer`, `melan-footer-inner`, `melan-footer-text`, `melan-footer-links`, `melan-footer-link`, `melan-footer-credit`                                       |
+| Post card                        | `melan-post-card`, `melan-post-card-cover`, `melan-post-card-body`, `melan-post-card-title`, `melan-post-card-summary`                                            |
+| Grid of post cards               | `melan-post-grid`                                                                                                                                                 |
+| Blog index                       | `melan-blog-index`, `melan-blog-index-header`, `melan-blog-index-title`, `melan-blog-index-count`, `melan-blog-index-tags`, `melan-blog-index-empty`              |
+| Latest posts                     | `melan-latest-posts`, `melan-latest-posts-title`, `melan-latest-posts-button`                                                                                     |
+| Tags                             | `melan-tags` (the list), `melan-tag`, `melan-draft`                                                                                                               |
+| Date, author and reading time    | `melan-post-meta`                                                                                                                                                 |
+| Post                             | `melan-post`, `melan-post-header`, `melan-post-title`, `melan-post-summary`, `melan-post-cover`, `melan-post-separator`, `melan-post-columns`, `melan-post-aside` |
+| "On this page" contents          | `melan-toc`, `melan-toc-title`, `melan-toc-list`, `melan-toc-link`, `melan-toc-toggle` (the fold-out version on phones)                                           |
+| Next and previous posts          | `melan-post-nav`, `melan-post-nav-link`, `melan-post-nav-label`, `melan-post-nav-title`                                                                           |
+| Reading progress bar             | `melan-reading-progress`, `melan-reading-progress-bar`                                                                                                            |
+| Enlarged image                   | `melan-lightbox`, `melan-lightbox-backdrop`, `melan-lightbox-image`                                                                                               |
+| Images, code and embeds in posts | `melan-figure`, `melan-caption`, `melan-copy-button`, `melan-codepen`, `melan-youtube`                                                                            |
+| Loaders                          | `melan-page-loader`, `melan-page-loader-bar`, `melan-initial-loader`, `melan-initial-loader-icon`, `melan-initial-loader-bar`                                     |
+| Homepage hero (your own file)    | `melan-hero`, `melan-hero-title`, `melan-hero-summary`                                                                                                            |
+
+Inside a post, what Markdown produces has its own classes: `.callout` (with `.callout-note`, `.callout-tip`, `.callout-important`, `.callout-warning`, `.callout-caution` and `.callout-title`), `.code-block`, `.math-block`, `.external-link` and `.heading-anchor`. Start those rules with `.blog-prose`, e.g. `.blog-prose .callout { … }`, so they win over Melan's post styles.
+
 ## Layout and components
 
 Your site is split in two. The pieces most people never need to change, such as the navbar, footer, post cards, contents list and the Markdown pipeline, come from the `@asbedb/melan` package, so they get fixes and new features when you update it. How those pieces are arranged lives in your own files:
@@ -180,7 +225,7 @@ Two loaders come in the layout, and either can be removed:
 
 ### The post layout
 
-Every post is wrapped in `src/lib/components/PostLayout.svelte`, set as `layout` in `vite.config.ts`. It looks the same as Melan's built-in layout, but it's yours: move the "On this page" contents, drop the cover image, or add a newsletter box under every post. It's built from these pieces, all imported from `@asbedb/melan`:
+Every post is wrapped in `src/lib/components/PostLayout.svelte`, set as the `layout` option to `melan()` in `vite.config.ts`. It looks the same as Melan's built-in layout, but it's yours: move the "On this page" contents, drop the cover image, or add a newsletter box under every post. It's built from these pieces, all imported from `@asbedb/melan`:
 
 | Piece             | What it shows                                            |
 | ----------------- | -------------------------------------------------------- |
@@ -190,11 +235,11 @@ Every post is wrapped in `src/lib/components/PostLayout.svelte`, set as `layout`
 | `TableOfContents` | The "On this page" contents                              |
 | `PostNav`         | The previous and next post links                         |
 
-The `copyButtons`, `codePenEmbeds`, `youtubeEmbeds`, `captionEmbeds` and `headingLinks` attachments on the post body add the code copy buttons, CodePen and YouTube embeds, image captions and smooth-scrolling heading links. Keep them if you rearrange things. To go back to Melan's layout, delete the `layout` line in `vite.config.ts`.
+The `copyButtons`, `codePenEmbeds`, `youtubeEmbeds`, `captionEmbeds` and `headingLinks` attachments on the post body add the code copy buttons, CodePen and YouTube embeds, image captions and smooth-scrolling heading links. Keep them if you rearrange things. To go back to Melan's layout, delete the `layout` line from `melan()` in `vite.config.ts`.
 
 ### Changing a Melan component
 
-For anything CSS can't reach, copy the component into your own project and use your copy instead. For example, to change the navbar:
+For anything [CSS](#styling-components) can’t reach, copy the component into your own project and use your copy instead. For example, to change the navbar:
 
 1. Copy `Navbar.svelte` from [Melan's source](https://github.com/asbedb/melan/tree/main/packages/melan/src/lib/components/site) into `src/lib/components/`.
 2. Change its imports from relative paths to `@asbedb/melan` and `@asbedb/melan/ui`.
