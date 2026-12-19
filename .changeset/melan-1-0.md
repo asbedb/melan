@@ -15,6 +15,10 @@ Melan 1.0 moves to mdsvex 1.x. Run `npx @asbedb/melan-upgrade` in your site to u
 - `layout: false` in a post's frontmatter is now `template: false`.
 - Exclude posts from Prettier (`/src/**/*.md` in `.prettierignore`), because Prettier rewrites PFM as CommonMark.
 
+**New**
+
+- Every component has fixed `melan-*` classes (`melan-navbar`, `melan-footer`, `melan-post-card`, `melan-toc-link` …) to restyle it with plain CSS. New sites get `src/routes/components.css`, which has a commented-out example for each component. The full list is under [Styling components](https://github.com/asbedb/melan/blob/main/docs/customising.md#styling-components).
+
 **Fixes**
 
 - Backslashes no longer disappear from code blocks and maths. `/\d+/` used to show as `/d+/`, `\\` as `\`, and an escape such as `\x` in a code block could break the build.

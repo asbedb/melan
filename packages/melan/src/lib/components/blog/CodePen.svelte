@@ -31,7 +31,7 @@
 	{src}
 	{title}
 	{height}
-	class="w-full rounded-lg border"
+	class="melan-codepen w-full rounded-lg border"
 	loading="lazy"
 	allowfullscreen
 	allow="clipboard-write"

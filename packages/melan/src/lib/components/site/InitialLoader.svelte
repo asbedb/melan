@@ -46,13 +46,13 @@
 	<div
 		role="progressbar"
 		aria-label="Loading page"
-		class="initial-loader fixed inset-0 z-70 grid place-items-center bg-background"
+		class="melan-initial-loader initial-loader fixed inset-0 z-70 grid place-items-center bg-background"
 		style:--initial-loader-timeout="{timeout}ms"
 		out:fade={{ duration: 200 }}
 	>
 		{#if src}
 			<!-- The progressbar label already says what this is, so the icon is decorative. -->
-			<div class="initial-loader-icon relative">
+			<div class="melan-initial-loader-icon initial-loader-icon relative">
 				<TintedImage {src} alt="" {tint} class="h-16" />
 				<!-- A highlight swept across the icon, cut to its shape by the same mask. -->
 				<span
@@ -62,7 +62,9 @@
 			</div>
 		{:else}
 			<div class="h-0.5 w-24 overflow-hidden rounded-full bg-primary/15">
-				<div class="initial-loader-bar h-full w-1/3 rounded-full bg-primary"></div>
+				<div
+					class="melan-initial-loader-bar initial-loader-bar h-full w-1/3 rounded-full bg-primary"
+				></div>
 			</div>
 		{/if}
 	</div>

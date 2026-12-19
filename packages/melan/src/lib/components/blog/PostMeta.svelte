@@ -20,7 +20,7 @@
 {#if author || formattedDate || formattedUpdated || formattedReadingTime}
 	<p
 		class={cn(
-			'flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground [&>*:not(:last-child)]:after:ms-2 [&>*:not(:last-child)]:after:content-["·"]',
+			'melan-post-meta flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground [&>*:not(:last-child)]:after:ms-2 [&>*:not(:last-child)]:after:content-["·"]',
 			className
 		)}
 	>

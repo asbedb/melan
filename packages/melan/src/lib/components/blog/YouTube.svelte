@@ -25,7 +25,7 @@
 	<iframe
 		{height}
 		{src}
-		class="w-full rounded-lg border"
+		class="melan-youtube w-full rounded-lg border"
 		title="YouTube video player"
 		frameborder="0"
 		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

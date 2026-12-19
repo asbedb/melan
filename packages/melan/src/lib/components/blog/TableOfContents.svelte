@@ -44,17 +44,18 @@
 
 <svelte:window onscroll={onScroll} onresize={onScroll} />
 
-<nav aria-label="On this page" class={cn('text-sm', className)}>
-	<p class="mb-3 font-medium">On this page</p>
-	<ul class="flex flex-col gap-2 border-l">
+<nav aria-label="On this page" class={cn('melan-toc text-sm', className)}>
+	<p class="melan-toc-title mb-3 font-medium">On this page</p>
+	<ul class="melan-toc-list flex flex-col gap-2 border-l">
 		{#each headings as heading (heading.id)}
 			<li>
 				<a
 					href="#{heading.id}"
 					onclick={(e) => scrollToHeading(e, heading.id)}
 					aria-current={heading.id === activeId ? 'location' : undefined}
+					data-depth={heading.depth}
 					class={cn(
-						'-ml-px block border-l border-transparent text-muted-foreground transition-colors hover:text-foreground',
+						'melan-toc-link -ml-px block border-l border-transparent text-muted-foreground transition-colors hover:text-foreground',
 						heading.depth > 2 ? 'pl-7' : 'pl-4',
 						heading.id === activeId && 'border-ink font-medium text-foreground'
 					)}

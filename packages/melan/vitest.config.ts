@@ -41,6 +41,10 @@ export default defineConfig({
 				extends: true,
 				plugins: markdown('/melan'),
 				test: { name: 'corpus-base', include: ['test/corpus-base.test.ts'] }
+			},
+			{
+				extends: true,
+				test: { name: 'hooks', include: ['test/hooks.test.ts'] }
 			}
 		]
 	}

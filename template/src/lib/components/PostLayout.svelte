@@ -47,7 +47,7 @@
 	draft={meta.draft}
 />
 
-<article class="mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
+<article class="melan-post mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
 	<PostHeader
 		title={meta.title}
 		{summary}
@@ -62,12 +62,12 @@
 	{#if meta.cover}
 		<PostCover src={meta.cover} alt={meta.coveralt} />
 	{/if}
-	<Separator class="my-8 sm:my-10" />
+	<Separator class="melan-post-separator my-8 sm:my-10" />
 
-	<div class="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12">
+	<div class="melan-post-columns lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12">
 		{#if headings.length}
-			<aside class="lg:col-start-2">
-				<details class="mb-8 rounded-lg border px-4 py-3 lg:hidden">
+			<aside class="melan-post-aside lg:col-start-2">
+				<details class="melan-toc-toggle mb-8 rounded-lg border px-4 py-3 lg:hidden">
 					<summary class="cursor-pointer text-sm font-medium">On this page</summary>
 					<TableOfContents {headings} class="mt-3 [&>p]:hidden" />
 				</details>
@@ -88,6 +88,6 @@
 		</div>
 	</div>
 
-	<Separator class="my-10 sm:my-12" />
+	<Separator class="melan-post-separator my-10 sm:my-12" />
 	<PostNav {...page.data.adjacentPosts} />
 </article>

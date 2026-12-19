@@ -23,7 +23,7 @@
 <Button
 	variant="ghost"
 	size="icon"
-	class="size-8 border bg-background/80 text-muted-foreground backdrop-blur hover:text-foreground"
+	class="melan-copy-button size-8 border bg-background/80 text-muted-foreground backdrop-blur hover:text-foreground"
 	aria-label={copied ? 'Copied' : 'Copy code'}
 	onclick={copy}
 >
