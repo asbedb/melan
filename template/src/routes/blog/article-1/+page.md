@@ -20,7 +20,7 @@ Here are a few things worth checking:
 
 - Line length and paragraph spacing
 - How headings sit against the body text
-- **Bold**, _italic_ and `inline code` inside a sentence
+- *Bold*, _italic_ and `inline code` inside a sentence
 - Links, like [this one to the SvelteKit docs](https://svelte.dev/docs/kit)
 
 ### Ordered steps
@@ -72,13 +72,13 @@ This is a note. It picks up the site's accent colour.
 
 ### `tip`
 
-:::tip Did you know?
-A title after the type replaces the default one. Callouts can hold more than one paragraph:
+:::tip[Did you know?]
+A title in square brackets after the type replaces the default one. Callouts can hold more than one paragraph:
 
 - lists
 - `inline code`
-- and **formatting**
-  :::
+- and *formatting*
+:::
 
 ### `important`
 
@@ -102,13 +102,13 @@ Something that could go wrong if ignored.
 
 ### Frontmatter fields
 
-| Field         | Required | Notes                                 |
-| ------------- | -------- | ------------------------------------- |
-| `title`       | No       | Falls back to the folder name         |
-| `date`        | No       | Used to sort the index, newest first  |
-| `description` | No       | Shown under the title and on the card |
-| `tags`        | No       | A YAML list or a comma-separated list |
-| `toc`         | No       | Set to `false` to hide "On this page" |
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | No | Falls back to the folder name |
+| `date` | No | Used to sort the index, newest first |
+| `description` | No | Shown under the title and on the card |
+| `tags` | No | A YAML list or a comma-separated list |
+| `toc` | No | Set to `false` to hide "On this page" |
 
 ### On small screens
 
